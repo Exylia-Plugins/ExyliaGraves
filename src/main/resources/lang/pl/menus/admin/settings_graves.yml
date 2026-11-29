@@ -1,0 +1,161 @@
+# NIE EDYTUJ — GENEROWANE OD NOWA PRZY KAŻDYM STARCIE.
+#
+# Jak długo stoi grób, kto może go otworzyć i ile
+# może mieć gracz. Wszystko inne jest w config.yml.
+
+title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Groby"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: SKELETON_SKULL
+    name: "<gradient:{primary}:{secondary_light}>Groby</gradient>"
+    lore:
+      - "{letters_black}Ustawienia grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jak długo stoi grób, kto"
+      - " {letters}może go otworzyć i ile"
+      - " {letters}może mieć gracz."
+
+  graves-expire-time:
+    slot: 10
+    material: CLOCK
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Czas trwania</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jak długo stoi grób, zanim"
+      - " {letters}zniknie. {highlight}-1 {letters}zostawia go"
+      - " {letters}do czasu zebrania."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Trwa{letters_black}: %graves_graves_expire_time%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_expire_time_default%"
+      - ""
+      - "%graves_graves_expire_time_click%"
+    actions:
+      - "exyliagraves:setting graves graves.expire-time"
+
+  graves-on-expire:
+    slot: 11
+    material: HOPPER
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Po wygaśnięciu</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co dzieje się z zawartością,"
+      - " {letters}gdy grób wygaśnie: wypada"
+      - " {letters}na miejscu lub jest usuwana."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Wtedy{letters_black}: %graves_graves_on_expire%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_on_expire_default%"
+      - ""
+      - "%graves_graves_on_expire_click%"
+    actions:
+      - "exyliagraves:setting graves graves.on-expire"
+
+  graves-protection-time:
+    slot: 12
+    material: SHIELD
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Ochrona</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jak długo tylko właściciel może"
+      - " {letters}go otworzyć. {highlight}0 {letters}to od razu"
+      - " {letters}dla wszystkich, {highlight}-1 {letters}tylko właściciel."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Tylko właściciel{letters_black}: %graves_graves_protection_time%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_protection_time_default%"
+      - ""
+      - "%graves_graves_protection_time_click%"
+    actions:
+      - "exyliagraves:setting graves graves.protection-time"
+
+  graves-killer-can-loot:
+    slot: 14
+    material: IRON_SWORD
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Łup zabójcy</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czy zabójca może otworzyć"
+      - " {letters}grób, gdy jest chroniony."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %graves_graves_killer_can_loot%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_killer_can_loot_default%"
+      - ""
+      - "%graves_graves_killer_can_loot_click%"
+    actions:
+      - "exyliagraves:setting graves graves.killer-can-loot"
+
+  graves-max-per-player:
+    slot: 15
+    material: CHEST
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Groby na gracza</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Ile grobów może mieć jeden"
+      - " {letters}gracz. Najstarszy znika."
+      - " {letters}{highlight}-1 {letters}usuwa limit."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:star} {letters}Limit{letters_black}: %graves_graves_max_per_player%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_max_per_player_default%"
+      - ""
+      - "%graves_graves_max_per_player_click%"
+    actions:
+      - "exyliagraves:setting graves graves.max-per-player"
+
+  graves-disabled-worlds:
+    slot: 16
+    material: BARRIER
+    name: "{letters}Groby {letters_black}▸ <gradient:{primary}:{secondary_light}>Wyłączone światy</gradient>"
+    lore:
+      - "{letters_black}Ustawienie grobów"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Światy, w których nikt nie"
+      - " {letters}dostaje grobu, według nazwy."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Światy{letters_black}: %graves_graves_disabled_worlds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %graves_graves_disabled_worlds_default%"
+      - ""
+      - "%graves_graves_disabled_worlds_click%"
+    actions:
+      - "exyliagraves:setting graves graves.disabled-worlds"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Ustawienia</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliagraves:settings_hub"

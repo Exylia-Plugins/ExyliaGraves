@@ -1,0 +1,172 @@
+# NIE EDYTUJ — GENEROWANE OD NOWA PRZY KAŻDYM STARCIE.
+#
+# Co robi kliknięcie w grób i jak działa jego okno.
+
+title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Zbieranie"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: CHEST_MINECART
+    name: "<gradient:{primary}:{secondary_light}>Zbieranie</gradient>"
+    lore:
+      - "{letters_black}Ustawienia zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co robi każde kliknięcie w grób"
+      - " {letters}i jak działa jego okno."
+
+  collect-right-click:
+    slot: 10
+    material: STICK
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>PPM</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Otwórz jego okno, zabierz wszystko,"
+      - " {letters}podejrzyj kopię lub nic."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Działanie{letters_black}: %collect_collect_right_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_right_click_default%"
+      - ""
+      - "%collect_collect_right_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.right-click"
+
+  collect-sneak-right-click:
+    slot: 11
+    material: LEATHER_BOOTS
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>Shift + PPM</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}To samo, podczas skradania się."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Działanie{letters_black}: %collect_collect_sneak_right_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_sneak_right_click_default%"
+      - ""
+      - "%collect_collect_sneak_right_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.sneak-right-click"
+
+  collect-left-click:
+    slot: 12
+    material: WOODEN_SWORD
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>LPM</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co robi kliknięcie LPM"
+      - " {letters}w grób."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Działanie{letters_black}: %collect_collect_left_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_left_click_default%"
+      - ""
+      - "%collect_collect_left_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.left-click"
+
+  collect-sneak-left-click:
+    slot: 13
+    material: IRON_BOOTS
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>Shift + LPM</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}To samo, podczas skradania się."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Działanie{letters_black}: %collect_collect_sneak_left_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_sneak_left_click_default%"
+      - ""
+      - "%collect_collect_sneak_left_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.sneak-left-click"
+
+  collect-auto-equip:
+    slot: 14
+    material: IRON_CHESTPLATE
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>Automatyczne zakładanie</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zakłada właścicielowi zbroję z powrotem,"
+      - " {letters}gdy sam zbiera swoje rzeczy."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %collect_collect_auto_equip%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_auto_equip_default%"
+      - ""
+      - "%collect_collect_auto_equip_click%"
+    actions:
+      - "exyliagraves:setting collect collect.auto-equip"
+
+  collect-shared-window:
+    slot: 15
+    material: ENDER_EYE
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>Wspólne okno</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czy kilku graczy może mieć"
+      - " {letters}otwarty grób jednocześnie."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %collect_collect_shared_window%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_shared_window_default%"
+      - ""
+      - "%collect_collect_shared_window_click%"
+    actions:
+      - "exyliagraves:setting collect collect.shared-window"
+
+  collect-take-all-button:
+    slot: 16
+    material: HOPPER
+    name: "{letters}Zbieranie {letters_black}▸ <gradient:{primary}:{secondary_light}>Przycisk „zabierz wszystko”</gradient>"
+    lore:
+      - "{letters_black}Ustawienie zbierania"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czy okno ma przycisk,"
+      - " {letters}który zabiera wszystko naraz."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stan{letters_black}: %collect_collect_take_all_button%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %collect_collect_take_all_button_default%"
+      - ""
+      - "%collect_collect_take_all_button_click%"
+    actions:
+      - "exyliagraves:setting collect collect.take-all-button"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Ustawienia</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliagraves:settings_hub"

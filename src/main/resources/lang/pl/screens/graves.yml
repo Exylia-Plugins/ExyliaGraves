@@ -1,0 +1,18 @@
+# Słowa ekranu listy grobów (screens/graves.html), po jednym dla każdego t="key" tam. Tokeny kolorów, takie jak {info}, działają
+# tutaj; zachowaj %placeholders%. Linie podpowiedzi są dzielone przez <nl>. Zmiany pojawiają się na otwartych ekranach w ciągu kilku sekund.
+title: '{highlight}Groby'
+subtitle: '{letters_black}Co upuściłeś · odzyskaj to, zanim wygaśnie'
+tooltip: '{info}%grave_world%<nl>{letters_black}Serwer {info}%grave_server%<nl>{letters_black}Zgon {info}%grave_age%{letters_black} temu<nl>{letters_black}Dostęp %grave_protection%'
+items: '{letters}Przedmioty'
+experience: '{letters}Doświadczenie'
+expires: '{letters}Wygasa za'
+teleport: '{info}Kliknij · teleport'
+preview: '{info}PPM · zajrzyj do środka'
+empty:
+  title: 'Brak grobów'
+  hint: 'Nic twojego tu nie leży'
+foot: '{letters_black}Podejdź do grobu i kliknij głowę, aby odzyskać wszystko'
+owner: '{letters_black}Twoje groby'
+standing: '{letters}Istniejące'
+hint: '{letters_black}Grób przechowuje twoje przedmioty i doświadczenie, dopóki nie wygaśnie.'
+access: '{letters}Dostęp'

@@ -1,0 +1,73 @@
+prefix: '{primary}&lGROBY {letters_black}•<reset>'
+created: '[hud:grave-new;sound:BLOCK_BELL_RESONATE|0.8|0.6]%prefix% {letters}Twoje rzeczy leżą w grobie na {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}) {letters}przez {highlight}%time_left% ⌚{letters}.'
+collected: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Grób zebrany{letters_black}: {highlight}%items% {letters}przedm. i {highlight}%experience% {letters}doświadczenia.'
+looted: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Złupiono grób gracza {highlight}%player%{success}{letters_black}: {highlight}%items% {letters}przedm.'
+protected-grave: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}To grób gracza {highlight}%player%{error}. {letters}Będzie otwarty dla wszystkich za {highlight}%time_left% ⌚{letters}.'
+protected-grave-forever: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}To grób gracza {highlight}%player%{error}. {letters}Tylko właściciel może go otworzyć.'
+gone: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ten grób już nie istnieje.'
+cannot-break: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kliknij grób, aby go otworzyć; nie można go zniszczyć.'
+claim-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Nie udało się teraz otworzyć grobu. {letters}Nadal tam jest; spróbuj ponownie za chwilę.'
+rewards-delivered: '[hud:grave-reward;sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%amount% {letters}przedm. z twoich grobów zostało ci zwróconych.'
+respawn-reminder: '%prefix% {letters}Twój grób znajduje się na {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}){letters}. {letters_black}Twój kompas na niego wskazuje.'
+looted-notice: '%prefix% {warning}%player% {letters}złupił twój grób w świecie {highlight}%world%{letters}: {highlight}%items% {letters}przedm.'
+expired-dropped: '%prefix% {warning}Jeden z twoich grobów wygasł, a jego {highlight}%items% {warning}przedm. leży na ziemi w miejscu grobu.'
+expired-deleted: '%prefix% {warning}Jeden z twoich grobów wygasł, a jego {highlight}%items% {warning}przedm. przepadło.'
+preview-title: '{primary}&lGRÓB {letters_black}» {highlight}%player%'
+cannot-preview: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Nie możesz zajrzeć do tego grobu.'
+window-busy: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ktoś już zagląda do tego grobu.'
+inventory-full: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Twój ekwipunek jest pełny.'
+window-experience-name: "{letters}Grób {letters_black}▸ <gradient:{success}:{success_light}>Doświadczenie</gradient> &8[{info}%experience%&8]"
+window-experience-lore:
+  - "{letters_black}Akcja grobu"
+  - ""
+  - "{success}✎ Informacje"
+  - " {letters}Doświadczenie przechowywane"
+  - " {letters}w tym grobie."
+  - ""
+  - "{success}{icon:click} Klik {letters_black}· {letters}weź"
+window-take-all-name: "{letters}Grób {letters_black}▸ <gradient:{success}:{success_light}>Weź wszystko</gradient>"
+window-take-all-lore:
+  - "{letters_black}Akcja grobu"
+  - ""
+  - "{success}✎ Informacje"
+  - " {letters}Wszystko, co zostało w grobie,"
+  - " {letters}przedmioty i doświadczenie, naraz."
+  - ""
+  - "{success}✦ Status"
+  - "  {letters_black}· {info}{icon:diamond} {letters}Przedmioty{letters_black}: {info}%items%"
+  - "  {letters_black}· {info}{icon:xp} {letters}Doświadczenie{letters_black}: {info}%experience%"
+  - ""
+  - "{success}{icon:click} Klik {letters_black}· {letters}weź wszystko"
+teleported: '[sound:ENTITY_ENDERMAN_TELEPORT|1.0|1.2]%prefix% {success}Teleportuję cię do twojego grobu. {letters_black}Koszt: {highlight}%cost%{letters_black}.'
+teleport-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Nie możesz teleportować się do grobu; musisz dojść pieszo.'
+not-enough-money: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Teleportacja do grobu kosztuje {highlight}%cost%{error}.'
+teleport-refunded: '%prefix% {warning}Teleportacja nie doszła do skutku, więc zwrócono ci {highlight}%cost%{warning}.'
+in-combat: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Nie możesz się teleportować podczas walki. {letters}Poczekaj {highlight}%time% ⌚{letters}.'
+server-unreachable: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ten serwer jest teraz niedostępny.'
+world-not-loaded: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ten świat nie jest załadowany.'
+teleport-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Teleportacja nie powiodła się.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Nie masz uprawnień, aby to zrobić.'
+hologram-protected: '{error}Tylko właściciel może go otworzyć'
+hologram-open: '{success}Każdy może go otworzyć'
+hologram-forever: '{info}na zawsze'
+hologram-protected-for: '{warning}Chroniony {letters_black}» {info}%time_left% ⌚'
+hologram-lines:
+  - '{primary}&lGRÓB {letters_black}» {highlight}%player%'
+  - '{letters}%items% {letters_black}przedm. {letters_black}· {info}%time_left% ⌚'
+  - '%protection%'
+menu-teleport: "{info}{icon:click} LPM {letters_black}· {letters}teleportuj się"
+menu-preview: "{info}{icon:right_click} PPM {letters_black}· {letters}zajrzyj do środka"
+menu-restore: "{info}{icon:click} Shift + LPM {letters_black}· {letters}zwróć właścicielowi"
+menu-remove: "{error}{icon:right_click} Shift + PPM {letters_black}· {letters}usuń<nl>{letters_black}Poprosimy o potwierdzenie."
+admin-usage:
+  - '%prefix% {letters}Użycie{letters_black}:'
+  - ' {letters_black}▎ {highlight}/gravesadmin list <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin restore <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin reload'
+restore-prompt: '{warning}Zwrócić groby (%count%) graczowi %player%?'
+restored: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Grób zwrócony graczowi {highlight}%player%{success}.'
+restored-all: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%count% {letters}grobów zwrócono graczowi {highlight}%player%{letters}.'
+remove-prompt: '{error}Usunąć grób gracza %player% wraz z całą zawartością?'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {letters}Grób gracza %player% został usunięty{letters}.'
+no-graves: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}nie ma żadnych istniejących grobów.'
+reloaded: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Konfiguracja, wiadomości i menu zostały przeładowane.'
