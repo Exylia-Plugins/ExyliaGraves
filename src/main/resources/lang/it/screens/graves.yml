@@ -1,0 +1,18 @@
+# Parole della schermata dell'elenco tombe (screens/graves.html), una per ogni t="key" lì. I token colore come {info} funzionano
+# qui; mantieni i %placeholders%. Le righe di un tooltip sono divise da <nl>. Le modifiche appaiono sulle schermate aperte in pochi secondi.
+title: '{highlight}Tombe'
+subtitle: '{letters_black}Ciò che hai lasciato · recuperalo prima che scada'
+tooltip: '{info}%grave_world%<nl>{letters_black}Server {info}%grave_server%<nl>{letters_black}Morto {info}%grave_age%{letters_black} fa<nl>{letters_black}Accesso %grave_protection%'
+items: '{letters}Oggetti'
+experience: '{letters}Esperienza'
+expires: '{letters}Scade tra'
+teleport: '{info}Clic · teletrasporto'
+preview: '{info}Clic destro · dai un''occhiata'
+empty:
+  title: 'Nessuna tomba'
+  hint: 'Non hai lasciato nulla in giro'
+foot: '{letters_black}Avvicinati a una tomba e clicca la testa per riavere tutto'
+owner: '{letters_black}Le tue tombe'
+standing: '{letters}Attive'
+hint: '{letters_black}Una tomba conserva oggetti ed esperienza finché non scade.'
+access: '{letters}Accesso'

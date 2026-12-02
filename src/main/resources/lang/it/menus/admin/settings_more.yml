@@ -1,0 +1,154 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Tornare a una tomba, il testo fluttuante e l'aiuto alla rinascita.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Extra"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: COMPASS
+    name: "<gradient:{primary}:{secondary_light}>Extra</gradient>"
+    lore:
+      - "{letters_black}Impostazioni extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tornare a una tomba, il suo testo"
+      - " {letters}e l'aiuto dopo la rinascita."
+
+  teleport-enabled:
+    slot: 10
+    material: ENDER_PEARL
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Teletrasporto</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Se /graves permette a un giocatore"
+      - " {letters}di tornare a una delle sue."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stato{letters_black}: %more_teleport_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_teleport_enabled_default%"
+      - ""
+      - "%more_teleport_enabled_click%"
+    actions:
+      - "exyliagraves:setting more teleport.enabled"
+
+  teleport-cost:
+    slot: 11
+    material: GOLD_INGOT
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Costo teletrasporto</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Quanto costa quel teletrasporto."
+      - " {letters}{highlight}0 {letters}è gratis."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:gold} {letters}Costo{letters_black}: %more_teleport_cost%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_teleport_cost_default%"
+      - ""
+      - "%more_teleport_cost_click%"
+    actions:
+      - "exyliagraves:setting more teleport.cost"
+
+  teleport-currency:
+    slot: 12
+    material: SUNFLOWER
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Valuta</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}In che valuta si paga il costo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:gold} {letters}Valuta{letters_black}: %more_teleport_currency%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_teleport_currency_default%"
+      - ""
+      - "%more_teleport_currency_click%"
+    actions:
+      - "exyliagraves:setting more teleport.currency"
+
+  hologram-enabled:
+    slot: 14
+    material: NAME_TAG
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Ologramma</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Se una tomba ha un testo"
+      - " {letters}fluttuante sopra di sé."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stato{letters_black}: %more_hologram_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_hologram_enabled_default%"
+      - ""
+      - "%more_hologram_enabled_click%"
+    actions:
+      - "exyliagraves:setting more hologram.enabled"
+
+  respawn-point-compass:
+    slot: 15
+    material: COMPASS
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Bussola</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Punta la bussola verso l'ultima"
+      - " {letters}tomba dopo la rinascita."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stato{letters_black}: %more_respawn_point_compass%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_respawn_point_compass_default%"
+      - ""
+      - "%more_respawn_point_compass_click%"
+    actions:
+      - "exyliagraves:setting more respawn.point-compass"
+
+  respawn-remind:
+    slot: 16
+    material: BELL
+    name: "{letters}Extra {letters_black}▸ <gradient:{primary}:{secondary_light}>Promemoria</gradient>"
+    lore:
+      - "{letters_black}Impostazione extra"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ricorda al giocatore dove si trova"
+      - " {letters}la sua ultima tomba."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Stato{letters_black}: %more_respawn_remind%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %more_respawn_remind_default%"
+      - ""
+      - "%more_respawn_remind_click%"
+    actions:
+      - "exyliagraves:setting more respawn.remind"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Impostazioni</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliagraves:settings_hub"

@@ -1,0 +1,117 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Cosa va in una tomba e cosa resta al giocatore.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Contenuto"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: ENDER_CHEST
+    name: "<gradient:{primary}:{secondary_light}>Contenuto</gradient>"
+    lore:
+      - "{letters_black}Impostazioni del contenuto"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa conserva una tomba: esperienza"
+      - " {letters}e quali oggetti restano fuori."
+
+  contents-experience:
+    slot: 11
+    material: EXPERIENCE_BOTTLE
+    name: "{letters}Contenuto {letters_black}▸ <gradient:{primary}:{secondary_light}>Esperienza</gradient>"
+    lore:
+      - "{letters_black}Impostazione del contenuto"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Nessuna, quella di vanilla,"
+      - " {letters}o tutti i punti del giocatore."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:star} {letters}Modalità{letters_black}: %contents_contents_experience%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %contents_contents_experience_default%"
+      - ""
+      - "%contents_contents_experience_click%"
+    actions:
+      - "exyliagraves:setting contents contents.experience"
+
+  contents-experience-percent:
+    slot: 12
+    material: ENCHANTED_BOOK
+    name: "{letters}Contenuto {letters_black}▸ <gradient:{primary}:{secondary_light}>Esperienza conservata</gradient>"
+    lore:
+      - "{letters_black}Impostazione del contenuto"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}La quota di esperienza che"
+      - " {letters}la tomba conserva. Il resto si perde."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:star} {letters}Conservata{letters_black}: %contents_contents_experience_percent%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %contents_contents_experience_percent_default%"
+      - ""
+      - "%contents_contents_experience_percent_click%"
+    actions:
+      - "exyliagraves:setting contents contents.experience-percent"
+
+  contents-ignored-materials:
+    slot: 14
+    material: TNT
+    name: "{letters}Contenuto {letters_black}▸ <gradient:{primary}:{secondary_light}>Oggetti ignorati</gradient>"
+    lore:
+      - "{letters_black}Impostazione del contenuto"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Oggetti che non vanno mai in"
+      - " {letters}una tomba: cadono come al solito."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Oggetti{letters_black}: %contents_contents_ignored_materials%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %contents_contents_ignored_materials_default%"
+      - ""
+      - "%contents_contents_ignored_materials_click%"
+    actions:
+      - "exyliagraves:setting contents contents.ignored-materials"
+
+  contents-kept-materials:
+    slot: 15
+    material: TOTEM_OF_UNDYING
+    name: "{letters}Contenuto {letters_black}▸ <gradient:{primary}:{secondary_light}>Oggetti conservati</gradient>"
+    lore:
+      - "{letters_black}Impostazione del contenuto"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Oggetti che il giocatore tiene"
+      - " {letters}nell'inventario dopo la morte."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Oggetti{letters_black}: %contents_contents_kept_materials%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %contents_contents_kept_materials_default%"
+      - ""
+      - "%contents_contents_kept_materials_click%"
+    actions:
+      - "exyliagraves:setting contents contents.kept-materials"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Impostazioni</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliagraves:settings_hub"

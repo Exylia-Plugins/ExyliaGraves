@@ -1,0 +1,119 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Impostazioni che un admin regola, una scheda per modulo. Tutto il resto resta nei file.
+
+title: "{primary}&lGRAVES {letters_black}» {highlight}Impostazioni"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: COMPARATOR
+    name: "<gradient:{primary}:{secondary_light}>Impostazioni</gradient>"
+    lore:
+      - "{letters_black}Impostazioni tombe"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Le impostazioni utili da"
+      - " {letters}cambiare in gioco, divise"
+      - " {letters}per tema. Il resto è nei file."
+
+  graves:
+    slot: 11
+    material: SKELETON_SKULL
+    name: "{letters}Impostazioni {letters_black}▸ <gradient:{primary}:{secondary_light}>Tombe</gradient>"
+    lore:
+      - "{letters_black}Pagina impostazioni"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Durata, protezione e il"
+      - " {letters}limite per giocatore."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Dura{letters_black}: %graves_graves_expire_time%"
+      - "  {letters_black}· {info}{icon:star} {letters}Limite{letters_black}: %graves_graves_max_per_player%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+      - "{letters_black}Ogni impostazione, spiegata."
+    actions:
+      - "exyliagraves:settings_page graves"
+
+  contents:
+    slot: 12
+    material: ENDER_CHEST
+    name: "{letters}Impostazioni {letters_black}▸ <gradient:{primary}:{secondary_light}>Contenuto</gradient>"
+    lore:
+      - "{letters_black}Pagina impostazioni"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Regole per esperienza e oggetti."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:star} {letters}Esperienza{letters_black}: %contents_contents_experience%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Mantenuta{letters_black}: %contents_contents_experience_percent%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+      - "{letters_black}Ogni impostazione, spiegata."
+    actions:
+      - "exyliagraves:settings_page contents"
+
+  collect:
+    slot: 14
+    material: CHEST_MINECART
+    name: "{letters}Impostazioni {letters_black}▸ <gradient:{primary}:{secondary_light}>Raccolta</gradient>"
+    lore:
+      - "{letters_black}Pagina impostazioni"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Clic e finestra della tomba."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:click} {letters}Clic destro{letters_black}: %collect_collect_right_click%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Condivisa{letters_black}: %collect_collect_shared_window%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+      - "{letters_black}Ogni impostazione, spiegata."
+    actions:
+      - "exyliagraves:settings_page collect"
+
+  more:
+    slot: 15
+    material: COMPASS
+    name: "{letters}Impostazioni {letters_black}▸ <gradient:{primary}:{secondary_light}>Extra</gradient>"
+    lore:
+      - "{letters_black}Pagina impostazioni"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Teletrasporto, ologramma e respawn."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Teletrasporto{letters_black}: %more_teleport_enabled%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Costo{letters_black}: %more_teleport_cost%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+      - "{letters_black}Ogni impostazione, spiegata."
+    actions:
+      - "exyliagraves:settings_page more"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Admin tombe</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliagraves:admin_players"

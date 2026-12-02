@@ -1,0 +1,105 @@
+# Il hub dello staff: ogni giocatore online su questo server. /gravesadmin
+#
+# Riscritto dal plugin a ogni avvio: copialo con un altro nome
+# se vuoi mantenere una tua versione personalizzata.
+#
+# Per ogni giocatore: %player_name% %player_id%
+
+menu-version: 1
+
+title: "{primary}&lTOMBE {letters_black}» {highlight}Giocatori {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun altro giocatore"
+    lore:
+      - "{letters_black}Nessun altro è online su questo server."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: 'playerhead-%player_name%'
+    name: "{letters}Giocatore {letters_black}▸ <gradient:{info}:{info_light}>%player_name%</gradient>"
+    lore:
+      - "{letters_black}Giocatore online"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Ogni tomba di questo"
+      - " {letters}giocatore ancora in piedi,"
+      - " {letters}su qualsiasi server della rete."
+      - ""
+      - "{info}{icon:click} Clicca per vedere le sue tombe"
+    actions:
+      - "exyliagraves:admin_graves %player_id% %player_name%"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0='
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0='
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  info:
+    slot: 49
+    material: BOOK
+    name: "<gradient:{info}:{info_light}>Giocatori online</gradient>"
+    lore:
+      - "{letters_black}Panoramica"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Giocatori online su questo"
+      - " {letters}server. Per gli altri usa"
+      - " {highlight}/gravesadmin list <player>"
+
+  settings:
+    slot: 45
+    material: COMPARATOR
+    name: "{letters}Tombe {letters_black}▸ <gradient:{primary}:{secondary_light}>Impostazioni</gradient>"
+    lore:
+      - "{letters_black}Impostazioni del plugin"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Modifica le impostazioni del"
+      - " {letters}plugin senza toccare i suoi {highlight}file{letters}."
+      - ""
+      - "{primary}{icon:click} Clic {letters_black}· {letters}Apri le impostazioni"
+    actions:
+      - "exyliagraves:settings"

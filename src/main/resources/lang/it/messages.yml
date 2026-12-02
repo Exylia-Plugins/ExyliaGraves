@@ -1,0 +1,73 @@
+prefix: '{primary}&lTUMBAS {letters_black}•<reset>'
+created: '[hud:grave-new;sound:BLOCK_BELL_RESONATE|0.8|0.6]%prefix% {letters}Le tue cose sono in una tomba a {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}) {letters}per {highlight}%time_left% ⌚{letters}.'
+collected: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Tomba raccolta{letters_black}: {highlight}%items% {letters}oggetti e {highlight}%experience% {letters}di esperienza.'
+looted: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Hai saccheggiato la tomba di {highlight}%player%{success}{letters_black}: {highlight}%items% {letters}oggetti.'
+protected-grave: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Questa è la tomba di {highlight}%player%{error}. {letters}Si apre a tutti tra {highlight}%time_left% ⌚{letters}.'
+protected-grave-forever: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Questa è la tomba di {highlight}%player%{error}. {letters}Solo il proprietario può aprirla.'
+gone: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Questa tomba non esiste più.'
+cannot-break: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Clicca sulla tomba per aprirla; non si può rompere.'
+claim-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Impossibile aprire la tomba ora. {letters}È ancora lì; riprova tra un attimo.'
+rewards-delivered: '[hud:grave-reward;sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%amount% {letters}oggetti delle tue tombe ti sono stati restituiti.'
+respawn-reminder: '%prefix% {letters}La tua tomba è a {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}){letters}. {letters_black}La bussola punta verso di essa.'
+looted-notice: '%prefix% {warning}%player% {letters}ha saccheggiato la tua tomba in {highlight}%world%{letters}: {highlight}%items% {letters}oggetti.'
+expired-dropped: '%prefix% {warning}Una delle tue tombe è scaduta e i suoi {highlight}%items% {warning}oggetti sono a terra, dove si trovava.'
+expired-deleted: '%prefix% {warning}Una delle tue tombe è scaduta e i suoi {highlight}%items% {warning}oggetti sono andati persi.'
+preview-title: '{primary}&lTOMBA {letters_black}» {highlight}%player%'
+cannot-preview: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Non puoi guardare dentro questa tomba.'
+window-busy: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Qualcuno sta già guardando dentro questa tomba.'
+inventory-full: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Il tuo inventario è pieno.'
+window-experience-name: "{letters}Tomba {letters_black}▸ <gradient:{success}:{success_light}>Esperienza</gradient> &8[{info}%experience%&8]"
+window-experience-lore:
+  - "{letters_black}Azione della tomba"
+  - ""
+  - "{success}✎ Informazioni"
+  - " {letters}L'esperienza custodita"
+  - " {letters}in questa tomba."
+  - ""
+  - "{success}{icon:click} Clic {letters_black}· {letters}prendila"
+window-take-all-name: "{letters}Tomba {letters_black}▸ <gradient:{success}:{success_light}>Prendi tutto</gradient>"
+window-take-all-lore:
+  - "{letters_black}Azione della tomba"
+  - ""
+  - "{success}✎ Informazioni"
+  - " {letters}Tutto ciò che resta nella tomba,"
+  - " {letters}oggetti ed esperienza, in un colpo."
+  - ""
+  - "{success}✦ Stato"
+  - "  {letters_black}· {info}{icon:diamond} {letters}Oggetti{letters_black}: {info}%items%"
+  - "  {letters_black}· {info}{icon:xp} {letters}Esperienza{letters_black}: {info}%experience%"
+  - ""
+  - "{success}{icon:click} Clic {letters_black}· {letters}prendi tutto"
+teleported: '[sound:ENTITY_ENDERMAN_TELEPORT|1.0|1.2]%prefix% {success}Ti porto alla tua tomba. {letters_black}Costo: {highlight}%cost%{letters_black}.'
+teleport-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Non puoi teletrasportarti a una tomba; devi andarci a piedi.'
+not-enough-money: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Teletrasportarsi a una tomba costa {highlight}%cost%{error}.'
+teleport-refunded: '%prefix% {warning}Il teletrasporto non è avvenuto, quindi ti sono stati rimborsati {highlight}%cost%{warning}.'
+in-combat: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Non puoi teletrasportarti in combattimento. {letters}Attendi {highlight}%time% ⌚{letters}.'
+server-unreachable: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Impossibile raggiungere quel server al momento.'
+world-not-loaded: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Quel mondo non è caricato.'
+teleport-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Teletrasporto fallito.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Non hai il permesso di farlo.'
+hologram-protected: '{error}Solo il proprietario può aprirla'
+hologram-open: '{success}Chiunque può aprirla'
+hologram-forever: '{info}per sempre'
+hologram-protected-for: '{warning}Protetta {letters_black}» {info}%time_left% ⌚'
+hologram-lines:
+  - '{primary}&lTOMBA {letters_black}» {highlight}%player%'
+  - '{letters}%items% {letters_black}oggetti {letters_black}· {info}%time_left% ⌚'
+  - '%protection%'
+menu-teleport: "{info}{icon:click} Clic sinistro {letters_black}· {letters}teletrasportati"
+menu-preview: "{info}{icon:right_click} Clic destro {letters_black}· {letters}guarda dentro"
+menu-restore: "{info}{icon:click} Shift + clic sinistro {letters_black}· {letters}restituisci al proprietario"
+menu-remove: "{error}{icon:right_click} Shift + clic destro {letters_black}· {letters}elimina<nl>{letters_black}Ti verrà chiesta conferma."
+admin-usage:
+  - '%prefix% {letters}Uso{letters_black}:'
+  - ' {letters_black}▎ {highlight}/gravesadmin list <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin restore <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin reload'
+restore-prompt: '{warning}Restituire %count% tomba/e a %player%?'
+restored: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Tomba restituita a {highlight}%player%{success}.'
+restored-all: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%count% {letters}tomba/e restituita/e a {highlight}%player%{letters}.'
+remove-prompt: '{error}Eliminare la tomba di %player% e tutto il suo contenuto?'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {letters}La tomba di %player% è stata eliminata{letters}.'
+no-graves: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}non ha tombe esistenti.'
+reloaded: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Configurazione, messaggi e menu ricaricati.'
