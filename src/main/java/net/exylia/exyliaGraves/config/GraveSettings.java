@@ -20,7 +20,7 @@ import java.util.Set;
  */
 public record GraveSettings(
         @Comment("Language of this plugin's menus and messages. 'default' follows the language set in")
-        @Comment("ExyliaLib's config.yml; en, es, pt, fr, ru or tr set this plugin alone. Each one is a folder under")
+        @Comment("ExyliaLib's config.yml; de, en, es, fr, it, pl, pt, ru or tr set this plugin alone. Each one is a folder under")
         @Comment("lang/ you can edit.")
         String language,
 
