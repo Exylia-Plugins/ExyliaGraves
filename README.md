@@ -22,7 +22,7 @@ Built so a grave can never duplicate an item: not with two players clicking the 
 - **Staff tools**: anybody's graves on any server (`/gravesadmin list`), look inside, teleport, hand back to the owner or remove; hand back all of a player's graves at once (`/gravesadmin restore`). Every grave created, collected, looted, taken from stack by stack, expired, handed back or removed goes to the ExyliaLib audit log (`/exylialib logs`) with its contents.
 - **Plays well with others**: a death another plugin owns (arenas through ExyliaLib sessions, ExyliaSurvivalCore duel rooms) gets no grave; regions and plugins that keep the inventory are respected.
 - **Placeholders**: `%exyliagraves_count%`, `%exyliagraves_latest_world%`, `%exyliagraves_latest_x%`, `_y`, `_z`, `%exyliagraves_latest_time%`.
-- **Six languages**: English, Spanish, Portuguese, French, Russian and Turkish, every message and menu editable.
+- **Nine languages**: English, German, Spanish, French, Italian, Polish, Portuguese, Russian and Turkish, every message and menu editable.
 
 ## How it stays dupe-free
 
