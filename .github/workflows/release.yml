@@ -27,15 +27,3 @@ jobs:
           cp "build/libs/ExyliaGraves-${version}.jar" build/libs/ExyliaGraves.jar
           gh release create "$GITHUB_REF_NAME" "build/libs/ExyliaGraves-${version}.jar" build/libs/ExyliaGraves.jar \
             --title "ExyliaGraves ${version}" --generate-notes
-
-  # Mirrors the release above to Modrinth; skipped while MODRINTH_TOKEN or the project id is unset.
-  modrinth:
-    needs: release
-    uses: Exylia-Plugins/.github/.github/workflows/modrinth.yml@main
-    with:
-      version: ${{ github.ref_name }}
-      name: ExyliaGraves
-      project-id: ${{ vars.MODRINTH_PROJECT_ID }}
-      loaders: '["folia","paper","purpur"]'
-      dependencies: '[{"project_id":"G0BDxMIG","dependency_type":"required"}]'
-    secrets: inherit
