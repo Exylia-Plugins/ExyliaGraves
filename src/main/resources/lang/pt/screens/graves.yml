@@ -1,18 +1,27 @@
-# Textos da tela de túmulos (screens/graves.html), um por t="chave". Cores como {info} funcionam aqui;
-# mantenha os %placeholders%. As linhas de uma dica são separadas por <nl>.
-title: '{highlight}Túmulos'
-subtitle: '{letters_black}O que você deixou cair · recupere antes que expire'
-tooltip: '{info}%grave_world%<nl>{letters_black}Servidor {info}%grave_server%<nl>{letters_black}Morreu há {info}%grave_age%<nl>{letters_black}Acesso %grave_protection%'
-items: '{letters}Itens'
-experience: '{letters}Experiência'
-expires: '{letters}Expira em'
-teleport: '{info}Clique · teleportar'
-preview: '{info}Clique direito · ver dentro'
+# Palabras de la pantalla de tumbas (screens/graves.html), una por t="key" allí. Los tokens de color como {info} funcionan aquí;
+# mantén los %placeholders%. Los cambios se ven en las pantallas abiertas en pocos segundos.
+nav:
+  graves: 'Tumbas'
+top:
+  graves: '{letters_black}Tus tumbas {info}%graves%'
+tag:
+  left: '{warning}%grave_time_left%'
+page:
+  kicker: 'LO QUE GUARDA'
+  access: '{letters}Acceso{letters_black}: %grave_protection%'
+  items: '{letters}Objetos{letters_black}: {info}%grave_items%'
+  experience: '{letters}Experiencia{letters_black}: {success}%grave_experience%'
+  expires: '{warning}{icon:clock} {letters}Caduca en{letters_black}: {warning}%grave_time_left%'
+  died: '{letters}Moriste{letters_black}: {info}%grave_age%{letters_black} atrás · %grave_server%'
+  note: '{letters_black}Una tumba guarda tus objetos y tu experiencia hasta que caduca. Acércate y haz clic en la cabeza para recuperarlo todo.'
+  teleport: '⎵ Teletransportar'
+  teleport_note: '{letters_black}Apareces junto a la tumba'
+  why_teleport: '{icon:locked} No puedes teletransportarte a las tumbas'
+  preview: 'Mirar dentro'
+  preview_note: '{letters_black}Clic derecho en una etiqueta hace lo mismo'
+  why_preview: '{icon:locked} No puedes mirar dentro de las tumbas'
 empty:
-  title: 'Nenhum túmulo'
-  hint: 'Nada seu está largado por aí'
-foot: '{letters_black}Chegue perto de um túmulo e clique na cabeça para recuperar tudo'
-owner: '{letters_black}Seus túmulos'
-standing: '{letters}De pé'
-hint: '{letters_black}Um túmulo guarda seus itens e experiência até expirar.'
-access: '{letters}Acesso'
+  line: 'Sin tumbas'
+  hint: 'No tienes nada por el suelo'
+hint:
+  keys: 'Clic recoge · Clic derecho mira dentro · A/D página'

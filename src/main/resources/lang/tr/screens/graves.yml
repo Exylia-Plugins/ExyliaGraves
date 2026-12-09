@@ -1,18 +1,27 @@
-# Mezar ekranının metinleri (screens/graves.html), her t="anahtar" için bir tane. {info} gibi renkler
-# burada çalışır; %placeholders% olduğu gibi kalsın. Bir ipucunun satırları <nl> ile ayrılır.
-title: '{highlight}Mezarlar'
-subtitle: '{letters_black}Düşürdüklerin · süresi dolmadan geri al'
-tooltip: '{info}%grave_world%<nl>{letters_black}Sunucu {info}%grave_server%<nl>{info}%grave_age%{letters_black} önce öldün<nl>{letters_black}Erişim %grave_protection%'
-items: '{letters}Eşyalar'
-experience: '{letters}Deneyim'
-expires: '{letters}Kalan süre'
-teleport: '{info}Tıkla · ışınlan'
-preview: '{info}Sağ tık · içine bak'
+# Ekranın sözleri (screens/graves.html), her biri orada bir t="key" ile eşleşir. {info} gibi renk belirteçleri burada çalışır;
+# %placeholders% olduğu gibi kalsın. Değişiklikler açık ekranlarda birkaç saniye içinde görünür.
+nav:
+  graves: 'Mezarlar'
+top:
+  graves: '{letters_black}Mezarların {info}%graves%'
+tag:
+  left: '{warning}%grave_time_left%'
+page:
+  kicker: 'İÇİNDEKİLER'
+  access: '{letters}Erişim{letters_black}: %grave_protection%'
+  items: '{letters}Eşyalar{letters_black}: {info}%grave_items%'
+  experience: '{letters}Deneyim{letters_black}: {success}%grave_experience%'
+  expires: '{warning}{icon:clock} {letters}Kalan süre{letters_black}: {warning}%grave_time_left%'
+  died: '{letters}Ölüm{letters_black}: {info}%grave_age%{letters_black} önce · %grave_server%'
+  note: '{letters_black}Mezar, süresi dolana kadar eşyalarını ve deneyimini saklar. Mezarın yanına git ve her şeyi geri almak için kafaya tıkla.'
+  teleport: '⎵ Işınlan'
+  teleport_note: '{letters_black}Mezarın yanına inersin'
+  why_teleport: '{icon:locked} Mezarlara ışınlanamazsın'
+  preview: 'İçine bak'
+  preview_note: '{letters_black}Etikete sağ tık aynısını yapar'
+  why_preview: '{icon:locked} Mezarların içine bakamazsın'
 empty:
-  title: 'Mezar yok'
-  hint: 'Ortada senin hiçbir şeyin yok'
-foot: '{letters_black}Bir mezara yaklaş ve her şeyi geri almak için kafaya tıkla'
-owner: '{letters_black}Mezarların'
-standing: '{letters}Duran'
-hint: '{letters_black}Mezar, süresi dolana kadar eşyalarını ve deneyimini saklar.'
-access: '{letters}Erişim'
+  line: 'Mezar yok'
+  hint: 'Etrafta sana ait bir şey yok'
+hint:
+  keys: 'Tık alır · Sağ tık içine bakar · A/D sayfa'

@@ -71,6 +71,8 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // The library's text engine caches through Caffeine; compileOnly keeps it off the test runtime.
+    testImplementation 'com.github.ben-manes.caffeine:caffeine:3.2.4'
 }
 
 configurations {

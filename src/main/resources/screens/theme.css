@@ -1,47 +1,22 @@
-/* The grave list's look. ExyliaLib's base theme is read before this file, so anything here overrides it; put your
-   own rules in custom.css next to it. Sizes are screen pixels of a 400 by 225 screen; colours are palette tokens.
-   Finding a grave is browsing, so cards take the info tone. */
+/* The grave screen's own compositions. The game-UI kit (c-* and t-* classes, shell, surfaces) comes from ExyliaLib's
+   base theme; this file only adds what is specific to the plugin, every class under the prefix gv-. Put your own rules
+   in custom.css next to it. Finding a grave is browsing, so it takes the info tone; the time left is the warning tone. */
 
-small, b, h1, h2, text, button, label { flex-direction: row; gap: 3px; align-items: center; }
-small { font-size: 7px; }
 .spacer { flex-grow: 1; }
-.fill, .grow { flex-grow: 1; }
-.tight { gap: 1px; }
+small, b, text, p { flex-direction: row; align-items: center; gap: 3px; }
 
-.app { flex-direction: row; gap: 0px; width: 400px; height: 225px; outline: 1px var(--info)40;
-       background: linear-gradient(to bottom, var(--info)0c, var(--primary)05); }
+.gv-face { width: 9px; height: 9px; }
+.gv-foot { flex-direction: row; align-items: center; height: 10px; }
 
-/* Side bar */
-.side { width: 108px; padding: 9px 7px; gap: 5px; align-items: stretch; background: var(--info)0a; }
-.ident { flex-direction: row; align-items: center; gap: 4px; }
-.ident-icon { width: 14px; height: 14px; }
-.ident-name { font-size: 7px; }
-.ident small { font-size: 6px; }
-.stat { flex-direction: row; align-items: center; gap: 3px; padding: 2px 5px; background: var(--letters-black)0c; }
-.stat small { font-size: 6px; }
-.stat b { font-size: 7px; }
-.note { font-size: 6px; max-width: 92px; }
-.rule { height: 1px; background: var(--letters-black)30; margin: 2px 0px; }
+/* The tags */
+.gv-tags { width: 428px; gap: 8px; }
+.gv-tag { width: 101px; height: 70px; gap: 2px; padding: 4px; justify-content: center; }
+.gv-icon { width: 20px; height: 20px; }
 
 /* The open page */
-.main { flex-grow: 1; padding: 9px 10px 5px 10px; gap: 4px; }
-.head { flex-direction: row; align-items: center; gap: 6px; }
-.head-icon { width: 16px; height: 16px; }
-.title { gap: 1px; }
-.title h1 { font-size: 13px; }
-.title small { font-size: 6px; }
-.foot { flex-direction: row; align-items: center; gap: 5px; }
-.keys { font-size: 6px; }
-grid { gap: 3px; }
-
-button.small { padding: 3px 6px; font-size: 7px; justify-content: center; }
-.ghost { background: var(--letters-black)14; }
-.ghost:hover { background: var(--info)40; }
-
-.grave { gap: 0px; padding: 3px 6px; align-items: stretch; background: var(--info)0c; }
-.grave:hover { background: var(--info)26; outline: 1px var(--info); }
-.where { flex-direction: row; align-items: center; gap: 4px; margin: 0px 0px 1px 0px; }
-.grave-icon { width: 13px; height: 13px; }
-.where b { font-size: 7px; }
-.grave small { font-size: 6px; }
-.line { flex-direction: row; align-items: center; }
+.gv-page { flex-direction: row; gap: 8px; height: 130px; padding: 8px; background: var(--s1); }
+.gv-skull { width: 100px; gap: 3px; align-items: center; justify-content: center; }
+.gv-facts { flex-grow: 1; gap: 3px; }
+.gv-note { font-size: 6px; max-width: 170px; }
+.gv-acts { width: 120px; gap: 2px; justify-content: center; }
+.gv-acts .c-act { height: 18px; }

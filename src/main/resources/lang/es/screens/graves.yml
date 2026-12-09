@@ -1,18 +1,27 @@
-# Textos de la pantalla de tumbas (screens/graves.html), uno por cada t="clave". Los colores como {info}
-# funcionan aquí; conserva los %placeholders%. Las líneas de un tooltip se separan con <nl>.
-title: '{highlight}Tumbas'
-subtitle: '{letters_black}Lo que soltaste · recupéralo antes de que caduque'
-tooltip: '{info}%grave_world%<nl>{letters_black}Servidor {info}%grave_server%<nl>{letters_black}Moriste hace {info}%grave_age%<nl>{letters_black}Acceso %grave_protection%'
-items: '{letters}Objetos'
-experience: '{letters}Experiencia'
-expires: '{letters}Caduca en'
-teleport: '{info}Clic · teletransportarse'
-preview: '{info}Clic derecho · ver dentro'
+# Palabras de la pantalla de tumbas (screens/graves.html), una por cada t="clave" de allí. Los tokens de color como
+# {info} funcionan aquí; conserva los %marcadores%. Los cambios se ven en pantallas abiertas en pocos segundos.
+nav:
+  graves: 'Tumbas'
+top:
+  graves: '{letters_black}Tus tumbas {info}%graves%'
+tag:
+  left: '{warning}%grave_time_left%'
+page:
+  kicker: 'LO QUE GUARDA'
+  access: '{letters}Acceso{letters_black}: %grave_protection%'
+  items: '{letters}Objetos{letters_black}: {info}%grave_items%'
+  experience: '{letters}Experiencia{letters_black}: {success}%grave_experience%'
+  expires: '{warning}{icon:clock} {letters}Caduca en{letters_black}: {warning}%grave_time_left%'
+  died: '{letters}Moriste hace{letters_black}: {info}%grave_age% · %grave_server%'
+  note: '{letters_black}Una tumba guarda tus objetos y tu experiencia hasta que caduca. Acércate y haz clic en la cabeza para recuperarlo todo.'
+  teleport: '⎵ Teletransportar'
+  teleport_note: '{letters_black}Apareces junto a la tumba'
+  why_teleport: '{icon:locked} No puedes teletransportarte a tumbas'
+  preview: 'Mirar dentro'
+  preview_note: '{letters_black}Clic derecho en una ficha hace lo mismo'
+  why_preview: '{icon:locked} No puedes mirar dentro de tumbas'
 empty:
-  title: 'No hay tumbas'
+  line: 'Sin tumbas'
   hint: 'No tienes nada tirado por ahí'
-foot: '{letters_black}Acércate a una tumba y haz clic en la cabeza para recuperarlo todo'
-owner: '{letters_black}Tus tumbas'
-standing: '{letters}En pie'
-hint: '{letters_black}Una tumba guarda tus objetos y experiencia hasta que caduca.'
-access: '{letters}Acceso'
+hint:
+  keys: 'Clic elige · Clic derecho mira dentro · A/D página'
