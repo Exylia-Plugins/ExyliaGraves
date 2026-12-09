@@ -36,6 +36,8 @@ import net.exylia.lib.util.teleport.Teleports;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 import net.exylia.lib.command.lamp.ExyliaLamp;
+import revxrsal.commands.bukkit.actor.BukkitCommandActor;
+import revxrsal.commands.Lamp;
 
 /**
  * ExyliaGraves: a grave where you died, holding what you dropped, taken
@@ -122,7 +124,7 @@ public final class ExyliaGraves {
         new GravesListener(this);
         GravePlaceholders.register(this);
 
-        var lamp = ExyliaLamp.of(plugin).build();
+        Lamp<BukkitCommandActor> lamp = ExyliaLamp.of(plugin).build();
         lamp.register(new GravesCommand());
         lamp.register(new GravesAdminCommand(graveActions));
 
