@@ -3,7 +3,6 @@ package net.exylia.exyliaGraves;
 import net.exylia.exyliaGraves.action.GraveActions;
 import net.exylia.exyliaGraves.command.GravesAdminCommand;
 import net.exylia.exyliaGraves.command.GravesCommand;
-import net.exylia.exyliaGraves.command.PlayerArguments;
 import net.exylia.exyliaGraves.config.GraveMessages;
 import net.exylia.exyliaGraves.config.GraveSettings;
 import net.exylia.exyliaGraves.listener.GravesListener;
@@ -36,7 +35,7 @@ import net.exylia.lib.util.teleport.PluginTeleports;
 import net.exylia.lib.util.teleport.Teleports;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
-import revxrsal.commands.bukkit.BukkitLamp;
+import net.exylia.lib.command.lamp.ExyliaLamp;
 
 /**
  * ExyliaGraves: a grave where you died, holding what you dropped, taken
@@ -123,7 +122,7 @@ public final class ExyliaGraves {
         new GravesListener(this);
         GravePlaceholders.register(this);
 
-        var lamp = PlayerArguments.install(BukkitLamp.builder(plugin)).build();
+        var lamp = ExyliaLamp.of(plugin).build();
         lamp.register(new GravesCommand());
         lamp.register(new GravesAdminCommand(graveActions));
 
