@@ -1,12 +1,8 @@
 package net.exylia.exyliaGraves.ui;
 
-import net.exylia.lib.screen.Node;
-import net.exylia.lib.screen.Screen;
+import net.exylia.lib.screen.ScreenLint;
 import net.exylia.lib.screen.ScreenMarkup;
-import net.exylia.lib.screen.ScreenSession;
-import net.exylia.lib.screen.internal.Layout;
 import net.exylia.lib.ui.UiEntry;
-import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
@@ -74,49 +70,20 @@ class GravesScreenLayoutTest {
 
     @Test
     void statesFit() throws Exception {
-        Path folder = Path.of(getClass().getClassLoader().getResource("screens/theme.css").toURI()).getParent();
+        Path resources = Path.of("src/main/resources");
+        Path folder = resources.resolve("screens");
         List<String> bad = new ArrayList<>();
-        for (Case c : cases()) {
-            ScreenMarkup markup = ScreenMarkup.load(folder.resolve("graves.html"), folder.resolve("theme.css"));
-            Map<String, String> values = new HashMap<>(BASE);
-            values.putAll(c.values());
-            values.forEach((k, v) -> markup.value(k, session -> v.equals("true") ? Boolean.TRUE : v.equals("false") ? Boolean.FALSE : v));
-            List<UiEntry> rows = rows(c.rows());
-            markup.rows("main", session -> rows);
-            String label = c.name() + "/" + c.rows();
-            markup.problems().stream().filter(p -> !p.contains("no action")).forEach(p -> bad.add(label + " problem " + p));
-            Session session = new Session(markup.screen());
-            session.state.putAll(c.ui());
-            List<Layout.Placed> placed = Layout.lay(markup.screen().render().apply(session), 480, 270);
-            List<Layout.Placed> clicks = new ArrayList<>();
-            int displays = 0;
-            for (Layout.Placed box : placed) {
-                Node node = box.node();
-                if (node.text() != null || node.background() != null) displays++;
-                if (node.text() != null && node.wrap() == 0 && (node.background() != null || node.outline() != null)) {
-                    double wanted = Math.max(node.height(), Layout.LINE * node.scale() + node.padTop() + node.padBottom());
-                    if (box.h() + 0.01 < wanted) bad.add(label + " squeezed " + box.key() + " " + box.h() + "/" + wanted);
-                }
-                if (node.text() != null && box.y() + box.h() > 268) bad.add(label + " text past the canvas " + box.key());
-                if (node.onClick() != null && box.w() > 0 && box.h() > 0) {
-                    // The kit's rail sits flush at the left edge by design.
-                    if (!String.valueOf(box.key()).startsWith("#rail-") && (box.x() < 4 - 0.5 || box.y() < 4 - 0.5 || box.x() + box.w() > 476.5 || box.y() + box.h() > 266.5)) {
-                        bad.add(label + " outside " + box.key() + " " + box.x() + "," + box.y() + " " + box.w() + "x" + box.h());
-                    }
-                    clicks.add(box);
-                }
-            }
-            System.out.println("GravesScreenLayoutTest " + label + " clicks=" + clicks.size() + " displays~" + displays);
-            if (displays > BUDGET) bad.add(label + " over the display budget: " + displays);
-            if (clicks.isEmpty()) bad.add(label + " draws nothing clickable");
-            for (int i = 0; i < clicks.size(); i++) {
-                for (int j = i + 1; j < clicks.size(); j++) {
-                    Layout.Placed a = clicks.get(i), b = clicks.get(j);
-                    boolean nested = a.depth() != b.depth() && (contains(a, b) || contains(b, a));
-                    boolean overlap = a.x() + 0.5 < b.x() + b.w() && b.x() + 0.5 < a.x() + a.w()
-                            && a.y() + 0.5 < b.y() + b.h() && b.y() + 0.5 < a.y() + a.h();
-                    if (overlap && !nested) bad.add(label + " overlap " + a.key() + " / " + b.key());
-                }
+        for (ScreenLint.Lang lang : ScreenLint.languages(resources, "graves")) {
+            for (Case c : cases()) {
+                ScreenMarkup markup = ScreenMarkup.loadWithWords(folder.resolve("graves.html"), lang.words(), folder.resolve("theme.css"));
+                Map<String, String> values = new HashMap<>(BASE);
+                values.putAll(c.values());
+                values.forEach((k, v) -> markup.value(k, session -> v.equals("true") ? Boolean.TRUE : v.equals("false") ? Boolean.FALSE : v));
+                List<UiEntry> rows = rows(c.rows());
+                markup.rows("main", session -> rows);
+                String label = lang.code() + " " + c.name() + "/" + c.rows();
+                markup.problems().stream().filter(p -> !p.contains("no action")).forEach(p -> bad.add(label + " problem " + p));
+                bad.addAll(ScreenLint.check(label, markup, c.ui(), ScreenLint.Options.defaults().budget(BUDGET)));
             }
         }
         assertEquals(List.of(), bad.stream().distinct().toList());
@@ -137,31 +104,5 @@ class GravesScreenLayoutTest {
             List<String> missing = keys.stream().filter(k -> !yaml.isString(k)).toList();
             assertEquals(List.of(), missing, language);
         }
-    }
-
-    private static boolean contains(Layout.Placed outer, Layout.Placed inner) {
-        return outer.x() <= inner.x() + 0.5 && outer.y() <= inner.y() + 0.5
-                && outer.x() + outer.w() + 0.5 >= inner.x() + inner.w() && outer.y() + outer.h() + 0.5 >= inner.y() + inner.h();
-    }
-
-    private static final class Session implements ScreenSession {
-        final Map<String, Object> state = new HashMap<>();
-        final Screen screen;
-
-        Session(Screen screen) {
-            this.screen = screen;
-            state.putAll(screen.state());
-        }
-
-        @Override public Player viewer() { return null; }
-        @Override public Screen screen() { return screen; }
-        @Override @SuppressWarnings("unchecked") public <T> T state(String key, T fallback) {
-            Object value = state.get(key);
-            return value == null ? fallback : (T) value;
-        }
-        @Override public void set(String key, Object value) { if (value == null) state.remove(key); else state.put(key, value); }
-        @Override public void redraw() { }
-        @Override public boolean open() { return true; }
-        @Override public void close() { }
     }
 }
