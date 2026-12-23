@@ -69,6 +69,7 @@ public final class GravesService {
     private final ExyliaGraves core;
     private final GravesManager manager;
     private final GraveWindows windows;
+    private final Handoffs handoffs = new Handoffs();
 
     public GravesService(ExyliaGraves core, GravesManager manager) {
         this.core = core;
@@ -79,6 +80,15 @@ public final class GravesService {
 
     public GraveWindows windows() {
         return windows;
+    }
+
+    Handoffs handoffs() {
+        return handoffs;
+    }
+
+    /** The plugin is stopping: contents on their way to a player or the floor go through the reward store. */
+    public void shutdown() {
+        handoffs.stop();
     }
 
     // -------------------------------------------------------------- dying
@@ -197,7 +207,7 @@ public final class GravesService {
                 // items go where they were going anyway. Only said when the
                 // store is sure there is no row; an unsure one is left standing
                 // rather than tipped out on top of a row that may hold it.
-                core.getTasks().runAtLocation(where, () -> drop(where, kept, experience));
+                tipOut(player.getUniqueId(), where, kept, experience);
                 return;
             }
             core.getLogs().record("grave-create", player.getUniqueId(), player.getName(), null, null,
@@ -380,7 +390,8 @@ public final class GravesService {
         };
         // Gone or dead before their thread ran: everything waits in the reward store.
         Runnable away = () -> core.getRewards().deliver(player.getUniqueId(), contents(stacks(grave), grave.experience()));
-        core.getTasks().runAtEntity(player, here, away);
+        Handoffs.Handoff handoff = handoffs.begin(away);
+        core.getTasks().runAtEntity(player, handoff.once(here), handoff.once(away));
 
         if (!own) {
             core.getNotices().send(grave.owner(), "looted", GraveMessages.get().lootedNotice(), java.util.Map.of(
@@ -512,7 +523,7 @@ public final class GravesService {
                 return;
             }
             if (!Boolean.TRUE.equals(won)) return;
-            if (drop) tipOut(grave);
+            if (drop) tipOut(grave.owner(), grave.block(), stacks(grave), grave.experience());
             core.getLogs().record(drop ? "grave-expire" : "grave-delete", null, null, grave.owner(), grave.ownerName(),
                     describe(grave), grave.block(), List.of());
             core.getNotices().send(grave.owner(), "expired",
@@ -522,26 +533,28 @@ public final class GravesService {
     }
 
     /**
-     * Puts an expired grave's contents on the floor where it stood.
+     * Puts a grave's contents on the floor where it stood.
      *
      * <p>A chunk that is not loaded is loaded in the background first, never
      * on the spot, which would stall the thread for a disk read. A world that
-     * is gone from this server has no floor, so its owner is handed the lot.
+     * is gone from this server has no floor, and neither does a plugin that is
+     * stopping, so its owner is handed the lot.
      */
-    private void tipOut(GraveEntity grave) {
-        Location where = grave.block();
-        if (where == null) {
-            core.getRewards().deliver(grave.owner(), contents(stacks(grave), grave.experience()));
+    private void tipOut(UUID owner, Location where, List<ItemStack> items, int experience) {
+        Runnable toOwner = () -> core.getRewards().deliver(owner, contents(items, experience));
+        if (where == null || !core.getPlugin().isEnabled()) {
+            toOwner.run();
             return;
         }
-        List<ItemStack> items = stacks(grave);
-        Runnable tip = () -> drop(where, items, grave.experience());
+        Runnable tip = handoffs.begin(toOwner).once(() -> drop(where, items, experience));
         World world = where.getWorld();
-        if (world.isChunkLoaded(grave.blockX() >> 4, grave.blockZ() >> 4)) {
+        int chunkX = where.getBlockX() >> 4;
+        int chunkZ = where.getBlockZ() >> 4;
+        if (world.isChunkLoaded(chunkX, chunkZ)) {
             core.getTasks().runAtLocation(where, tip);
             return;
         }
-        world.getChunkAtAsync(grave.blockX() >> 4, grave.blockZ() >> 4).thenAccept(chunk -> {
+        world.getChunkAtAsync(chunkX, chunkZ).thenAccept(chunk -> {
             if (core.getTasks().isOwnedBy(where)) tip.run();
             else core.getTasks().runAtLocation(where, tip);
         });

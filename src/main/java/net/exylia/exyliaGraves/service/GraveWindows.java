@@ -150,7 +150,14 @@ public final class GraveWindows {
     private void write(Window window, Player player, GraveEntity grave, ItemStack[] items, int experience,
                        List<ItemStack> given, int points) {
         if (!window.busy.compareAndSet(false, true)) return;
-        manager.take(grave, items, experience).whenComplete((taken, failure) ->
+        manager.take(grave, items, experience).whenComplete((taken, failure) -> {
+                // Before anything waits for a thread: what landed is already out of the row.
+                if (failure == null && taken.isPresent()) {
+                    if (!grave.owner().equals(player.getUniqueId()) && !given.isEmpty()) {
+                        window.taken.merge(player.getUniqueId(), given.size(), Integer::sum);
+                    }
+                    handOver(player, grave, given, points);
+                }
                 core.getTasks().runAtLocation(window.where, () -> {
                     window.busy.set(false);
                     if (failure != null) {
@@ -165,14 +172,11 @@ public final class GraveWindows {
                         return;
                     }
                     GraveEntity after = taken.get();
-                    if (!after.owner().equals(player.getUniqueId()) && !given.isEmpty()) {
-                        window.taken.merge(player.getUniqueId(), given.size(), Integer::sum);
-                    }
-                    handOver(player, after, given, points);
                     // Emptied: it comes down, and its window closes with it.
                     if (after.count() == 0 && after.experience() <= 0) manager.claim(after);
                     else render(window, after);
-                }));
+                });
+        });
     }
 
     /** Gives a player what a landed take took. Must not fail: it is already out of the row. */
@@ -192,7 +196,8 @@ public final class GraveWindows {
         };
         // Gone or dead before their thread ran: it waits in the reward store.
         Runnable away = () -> core.getRewards().deliver(player.getUniqueId(), GravesService.contents(stacks, points));
-        core.getTasks().runAtEntity(player, here, away);
+        Handoffs.Handoff handoff = service.handoffs().begin(away);
+        core.getTasks().runAtEntity(player, handoff.once(here), handoff.once(away));
     }
 
     /** Whether a stack goes into this inventory without waiting in the reward store. */

@@ -153,6 +153,7 @@ public final class ExyliaGraves {
                 online.closeInventory();
             }
         }
+        if (service != null) service.shutdown();
         if (graves != null) graves.shutdown();
         // Everything else the library owns for this plugin — menus, actions, inputs, placeholders,
         // tasks, channels — is released by the library on plugin disable.
