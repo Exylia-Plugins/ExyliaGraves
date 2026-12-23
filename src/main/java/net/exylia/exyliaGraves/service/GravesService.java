@@ -35,6 +35,7 @@ import org.bukkit.inventory.PlayerInventory;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -162,14 +163,7 @@ public final class GravesService {
         Pending taken = pending.remove(player.getUniqueId());
         if (taken == null || event.isCancelled()) return;
         List<ItemStack> kept = new ArrayList<>(event.getKeepInventory() ? List.of() : taken.items());
-        for (ItemStack stays : event.getItemsToKeep()) {
-            for (Iterator<ItemStack> it = kept.iterator(); it.hasNext(); ) {
-                if (it.next().equals(stays)) {
-                    it.remove();
-                    break;
-                }
-            }
-        }
+        withoutKept(kept, event.getItemsToKeep(), Arrays.asList(player.getInventory().getContents()));
         int experience = event.getKeepLevel() ? 0 : taken.experience();
         if (kept.isEmpty() && experience <= 0) return;
 
@@ -217,6 +211,20 @@ public final class GravesService {
                             .put("world", world.getName())
                             .put("time_left", GravesManager.timeLeft(grave))));
         });
+    }
+
+    /**
+     * Takes out of a grave the stacks that stay with the player.
+     *
+     * <p>Only while the grave and the kept stacks together hold more of one than the player carried:
+     * somebody who died with two equal stacks and keeps one still has the other in the grave.
+     */
+    static <T> void withoutKept(List<T> grave, List<T> staying, List<T> carried) {
+        for (T stays : staying) {
+            if (stays == null) continue;
+            int accounted = Collections.frequency(grave, stays) + Collections.frequency(staying, stays);
+            if (accounted > Collections.frequency(carried, stays)) grave.remove(stays);
+        }
     }
 
     /**
