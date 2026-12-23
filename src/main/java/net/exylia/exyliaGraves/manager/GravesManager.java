@@ -68,6 +68,9 @@ public final class GravesManager {
     /** How long an expiry whose delete failed waits before it is tried again. */
     private static final long RETRY_MS = 60_000L;
 
+    /** How long after a failed read of the graves it is tried again. */
+    private static final long RELOAD_TICKS = 60L * 20L;
+
     /** Once a second, so the countdown ticks; the library only resends lines that changed. */
     private static final long REFRESH_TICKS = 20L;
 
@@ -139,7 +142,10 @@ public final class GravesManager {
                 .filter(grave -> grave.location() != null && core.getTeleports().isHere(grave.location()))
                 .toList()).whenComplete((stored, failure) -> {
             if (failure != null) {
-                core.getDebug().error("Could not read the graves; none are standing until a restart.", failure);
+                core.getDebug().error("Could not read the graves; none are standing until they are read."
+                        + " Trying again in a minute.", failure);
+                // A stopped plugin's tasks run on the spot, which would ask again without end.
+                if (core.getPlugin().isEnabled()) core.getTasks().runLater(RELOAD_TICKS, this::load);
                 return;
             }
             for (GraveEntity grave : stored) {
