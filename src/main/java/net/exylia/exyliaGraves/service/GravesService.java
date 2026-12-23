@@ -340,8 +340,11 @@ public final class GravesService {
         }
         PreviewHolder.open(player, core.getMessages().item(GraveMessages.get().previewTitle(),
                 Values.of().put("player", grave.ownerName())), grave.items(),
-                () -> GravesMenu.open(player, grave.owner(), grave.ownerName(),
-                        !grave.owner().equals(player.getUniqueId())));
+                () -> {
+                    // Somebody else's list is a staff screen: a looter who looked inside one grave goes nowhere.
+                    boolean own = grave.owner().equals(player.getUniqueId());
+                    if (own || staff) GravesMenu.open(player, grave.owner(), grave.ownerName(), !own);
+                });
     }
 
     /**
