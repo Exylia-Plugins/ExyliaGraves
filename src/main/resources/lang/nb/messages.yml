@@ -1,0 +1,73 @@
+prefix: '{primary}&lGRAVER {letters_black}•<reset>'
+created: '[hud:grave-new;sound:BLOCK_BELL_RESONATE|0.8|0.6]%prefix% {letters}Tingene dine ligger i en grav ved {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}) {letters}i {highlight}%time_left% ⌚{letters}.'
+collected: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Grav hentet{letters_black}: {highlight}%items% {letters}gjenstand(er) og {highlight}%experience% {letters}erfaring.'
+looted: '[hud:grave-take;sound:BLOCK_CHEST_OPEN|1.0|1.2]%prefix% {success}Du plyndret graven til {highlight}%player%{success}{letters_black}: {highlight}%items% {letters}gjenstand(er).'
+protected-grave: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Dette er graven til {highlight}%player%{error}. {letters}Den åpnes for alle om {highlight}%time_left% ⌚{letters}.'
+protected-grave-forever: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Dette er graven til {highlight}%player%{error}. {letters}Bare eieren kan åpne den.'
+gone: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Den graven finnes ikke lenger.'
+cannot-break: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Klikk på graven for å åpne den; den kan ikke ødelegges.'
+claim-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Graven kunne ikke åpnes nå. {letters}Den er der fortsatt; prøv igjen om litt.'
+rewards-delivered: '[hud:grave-reward;sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%amount% {letters}gjenstand(er) fra gravene dine ble gitt til deg.'
+respawn-reminder: '%prefix% {letters}Graven din er ved {highlight}%x%, %y%, %z% {letters_black}({letters}%world%{letters_black}){letters}. {letters_black}Kompasset peker mot den.'
+looted-notice: '%prefix% {warning}%player% {letters}plyndret graven din i {highlight}%world%{letters}: {highlight}%items% {letters}gjenstand(er).'
+expired-dropped: '%prefix% {warning}En av gravene dine utløp, og {highlight}%items% {warning}gjenstand(er) ligger på bakken der den sto.'
+expired-deleted: '%prefix% {warning}En av gravene dine utløp, og {highlight}%items% {warning}gjenstand(er) er tapt.'
+preview-title: '{primary}&lGRAV {letters_black}» {highlight}%player%'
+cannot-preview: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kan ikke se inn i den graven.'
+window-busy: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Noen ser allerede inn i denne graven.'
+inventory-full: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Inventaret ditt er fullt.'
+window-experience-name: "{letters}Grav {letters_black}▸ <gradient:{success}:{success_light}>Erfaring</gradient> &8[{info}%experience%&8]"
+window-experience-lore:
+  - "{letters_black}Gravhandling"
+  - ""
+  - "{success}✎ Informasjon"
+  - " {letters}Erfaringen som er lagret"
+  - " {letters}i denne graven."
+  - ""
+  - "{success}{icon:click} Klikk {letters_black}· {letters}ta den"
+window-take-all-name: "{letters}Grav {letters_black}▸ <gradient:{success}:{success_light}>Ta alt</gradient>"
+window-take-all-lore:
+  - "{letters_black}Gravhandling"
+  - ""
+  - "{success}✎ Informasjon"
+  - " {letters}Alt som er igjen i graven,"
+  - " {letters}ting og erfaring, på én gang."
+  - ""
+  - "{success}✦ Status"
+  - "  {letters_black}· {info}{icon:diamond} {letters}Gjenstander{letters_black}: {info}%items%"
+  - "  {letters_black}· {info}{icon:xp} {letters}Erfaring{letters_black}: {info}%experience%"
+  - ""
+  - "{success}{icon:click} Klikk {letters_black}· {letters}ta alt"
+teleported: '[sound:ENTITY_ENDERMAN_TELEPORT|1.0|1.2]%prefix% {success}Tar deg til graven din. {letters_black}Pris: {highlight}%cost%{letters_black}.'
+teleport-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kan ikke teleportere til en grav; du må gå.'
+not-enough-money: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Å teleportere til en grav koster {highlight}%cost%{error}.'
+teleport-refunded: '%prefix% {warning}Teleporten skjedde ikke, så {highlight}%cost% {warning}ble refundert.'
+in-combat: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kan ikke teleportere i kamp. {letters}Vent {highlight}%time% ⌚{letters}.'
+server-unreachable: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Den serveren kan ikke nås akkurat nå.'
+world-not-loaded: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Den verdenen er ikke lastet inn.'
+teleport-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Teleporten mislyktes.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du har ikke tillatelse til det.'
+hologram-protected: '{error}Bare eieren kan åpne den'
+hologram-open: '{success}Alle kan åpne den'
+hologram-forever: '{info}for alltid'
+hologram-protected-for: '{warning}Beskyttet {letters_black}» {info}%time_left% ⌚'
+hologram-lines:
+  - '{primary}&lGRAV {letters_black}» {highlight}%player%'
+  - '{letters}%items% {letters_black}gjenstand(er) {letters_black}· {info}%time_left% ⌚'
+  - '%protection%'
+menu-teleport: "{info}{icon:click} Venstreklikk {letters_black}· {letters}teleporter"
+menu-preview: "{info}{icon:right_click} Høyreklikk {letters_black}· {letters}se inn"
+menu-restore: "{info}{icon:click} Shift-venstreklikk {letters_black}· {letters}gi tilbake til eieren"
+menu-remove: "{error}{icon:right_click} Shift-høyreklikk {letters_black}· {letters}slett<nl>{letters_black}Du blir bedt om å bekrefte."
+admin-usage:
+  - '%prefix% {letters}Bruk{letters_black}:'
+  - ' {letters_black}▎ {highlight}/gravesadmin list <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin restore <player>'
+  - ' {letters_black}▎ {highlight}/gravesadmin reload'
+restore-prompt: '{warning}Gi %count% grav(er) tilbake til %player%?'
+restored: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Graven ble gitt tilbake til {highlight}%player%{success}.'
+restored-all: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}%count% {letters}grav(er) gitt tilbake til {highlight}%player%{letters}.'
+remove-prompt: '{error}Slette graven til %player% og alt innholdet?'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {letters}Graven til %player% er slettet{letters}.'
+no-graves: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}har ingen graver.'
+reloaded: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Konfigurasjon, meldinger og menyer lastet inn på nytt.'

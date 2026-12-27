@@ -1,0 +1,119 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Innstillinger en admin justerer, ett kort per modul. Alt annet blir i filene.
+
+title: "{primary}&lGRAVER {letters_black}» {highlight}Innstillinger"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: COMPARATOR
+    name: "<gradient:{primary}:{secondary_light}>Innstillinger</gradient>"
+    lore:
+      - "{letters_black}Grav-innstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Innstillingene det er verdt å"
+      - " {letters}endre i spillet, etter tema."
+      - " {letters}Resten blir i filene."
+
+  graves:
+    slot: 11
+    material: SKELETON_SKULL
+    name: "{letters}Innstillinger {letters_black}▸ <gradient:{primary}:{secondary_light}>Graver</gradient>"
+    lore:
+      - "{letters_black}Innstillingsside"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Levetid, beskyttelse og"
+      - " {letters}grensen per spiller."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Varer{letters_black}: %graves_graves_expire_time%"
+      - "  {letters_black}· {info}{icon:star} {letters}Grense{letters_black}: %graves_graves_max_per_player%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+      - "{letters_black}Hver innstilling forklart."
+    actions:
+      - "exyliagraves:settings_page graves"
+
+  contents:
+    slot: 12
+    material: ENDER_CHEST
+    name: "{letters}Innstillinger {letters_black}▸ <gradient:{primary}:{secondary_light}>Innhold</gradient>"
+    lore:
+      - "{letters_black}Innstillingsside"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Regler for XP og gjenstander."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:star} {letters}Erfaring{letters_black}: %contents_contents_experience%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Beholdt{letters_black}: %contents_contents_experience_percent%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+      - "{letters_black}Hver innstilling forklart."
+    actions:
+      - "exyliagraves:settings_page contents"
+
+  collect:
+    slot: 14
+    material: CHEST_MINECART
+    name: "{letters}Innstillinger {letters_black}▸ <gradient:{primary}:{secondary_light}>Henting</gradient>"
+    lore:
+      - "{letters_black}Innstillingsside"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Klikk og gravvinduet."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Høyreklikk{letters_black}: %collect_collect_right_click%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Delt{letters_black}: %collect_collect_shared_window%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+      - "{letters_black}Hver innstilling forklart."
+    actions:
+      - "exyliagraves:settings_page collect"
+
+  more:
+    slot: 15
+    material: COMPASS
+    name: "{letters}Innstillinger {letters_black}▸ <gradient:{primary}:{secondary_light}>Ekstra</gradient>"
+    lore:
+      - "{letters_black}Innstillingsside"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Teleport, hologram og respawn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Teleport{letters_black}: %more_teleport_enabled%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Kostnad{letters_black}: %more_teleport_cost%"
+      - ""
+      - "{primary}{icon:click} Klikk for å åpne"
+      - "{letters_black}Hver innstilling forklart."
+    actions:
+      - "exyliagraves:settings_page more"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Grav-admin</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliagraves:admin_players"

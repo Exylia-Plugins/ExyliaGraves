@@ -1,0 +1,27 @@
+# Ordene på gravskjermen (screens/graves.html), ett per t="key" der. Fargekoder som {info} virker her;
+# behold %placeholders%. Endringer vises på åpne skjermer innen sekunder.
+nav:
+  graves: 'Graver'
+top:
+  graves: '{letters_black}Gravene dine {info}%graves%'
+tag:
+  left: '{warning}%grave_time_left%'
+page:
+  kicker: 'HVA DEN INNEHOLDER'
+  access: '{letters}Tilgang{letters_black}: %grave_protection%'
+  items: '{letters}Ting{letters_black}: {info}%grave_items%'
+  experience: '{letters}Erfaring{letters_black}: {success}%grave_experience%'
+  expires: '{warning}{icon:clock} {letters}Utløper om{letters_black}: {warning}%grave_time_left%'
+  died: '{letters}Døde{letters_black}: {info}%grave_age%{letters_black} siden · %grave_server%'
+  note: '{letters_black}En grav tar vare på tingene og erfaringen din til den utløper. Gå bort til den og klikk på hodet for å få alt tilbake.'
+  teleport: '⎵ Teleporter'
+  teleport_note: '{letters_black}Du lander ved siden av graven'
+  why_teleport: '{icon:locked} Du kan ikke teleportere til graver'
+  preview: 'Se inn'
+  preview_note: '{letters_black}Høyreklikk på et merke gjør det samme'
+  why_preview: '{icon:locked} Du kan ikke se inn i graver'
+empty:
+  line: 'Ingen graver'
+  hint: 'Ingenting av ditt ligger igjen'
+hint:
+  keys: 'Klikk velger · Høyreklikk ser inn · A/D blar'

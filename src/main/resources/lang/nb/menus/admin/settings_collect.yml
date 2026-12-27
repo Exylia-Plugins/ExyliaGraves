@@ -1,0 +1,172 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Hva et klikk på en grav gjør, og hvordan vinduet virker.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Henting"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: CHEST_MINECART
+    name: "<gradient:{primary}:{secondary_light}>Henting</gradient>"
+    lore:
+      - "{letters_black}Innstillinger for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva hvert klikk på en grav"
+      - " {letters}gjør, og hvordan vinduet virker."
+
+  collect-right-click:
+    slot: 10
+    material: STICK
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Høyreklikk</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Åpne vinduet, ta alt,"
+      - " {letters}se en kopi, eller ingenting."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Gjør{letters_black}: %collect_collect_right_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_right_click_default%"
+      - ""
+      - "%collect_collect_right_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.right-click"
+
+  collect-sneak-right-click:
+    slot: 11
+    material: LEATHER_BOOTS
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Snik + høyreklikk</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Det samme, mens du sniker."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Gjør{letters_black}: %collect_collect_sneak_right_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_sneak_right_click_default%"
+      - ""
+      - "%collect_collect_sneak_right_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.sneak-right-click"
+
+  collect-left-click:
+    slot: 12
+    material: WOODEN_SWORD
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Venstreklikk</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva et venstreklikk på en grav"
+      - " {letters}gjør."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Gjør{letters_black}: %collect_collect_left_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_left_click_default%"
+      - ""
+      - "%collect_collect_left_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.left-click"
+
+  collect-sneak-left-click:
+    slot: 13
+    material: IRON_BOOTS
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Snik + venstreklikk</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Det samme, mens du sniker."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:click} {letters}Gjør{letters_black}: %collect_collect_sneak_left_click%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_sneak_left_click_default%"
+      - ""
+      - "%collect_collect_sneak_left_click_click%"
+    actions:
+      - "exyliagraves:setting collect collect.sneak-left-click"
+
+  collect-auto-equip:
+    slot: 14
+    material: IRON_CHESTPLATE
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Auto-utstyr</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Tar på eierens rustning igjen"
+      - " {letters}når de henter den selv."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %collect_collect_auto_equip%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_auto_equip_default%"
+      - ""
+      - "%collect_collect_auto_equip_click%"
+    actions:
+      - "exyliagraves:setting collect collect.auto-equip"
+
+  collect-shared-window:
+    slot: 15
+    material: ENDER_EYE
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Delt vindu</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Om flere spillere kan ha"
+      - " {letters}en grav åpen samtidig."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %collect_collect_shared_window%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_shared_window_default%"
+      - ""
+      - "%collect_collect_shared_window_click%"
+    actions:
+      - "exyliagraves:setting collect collect.shared-window"
+
+  collect-take-all-button:
+    slot: 16
+    material: HOPPER
+    name: "{letters}Henting {letters_black}▸ <gradient:{primary}:{secondary_light}>Ta alt-knapp</gradient>"
+    lore:
+      - "{letters_black}Innstilling for henting"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Om vinduet har en knapp"
+      - " {letters}som tar alt på én gang."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %collect_collect_take_all_button%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %collect_collect_take_all_button_default%"
+      - ""
+      - "%collect_collect_take_all_button_click%"
+    actions:
+      - "exyliagraves:setting collect collect.take-all-button"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Innstillinger</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliagraves:settings_hub"

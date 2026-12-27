@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class GravesScreenLayoutTest {
 
     private static final int BUDGET = 400;
-    private static final List<String> LANGUAGES = List.of("en", "es", "de", "fr", "it", "pl", "pt", "ru", "tr");
+    private static final List<String> LANGUAGES = List.of("en", "es", "de", "fr", "it", "nb", "pl", "pt", "ru", "tr");
 
     private static Map<String, String> m(String... kv) {
         Map<String, String> out = new HashMap<>();
@@ -89,7 +89,7 @@ class GravesScreenLayoutTest {
         assertEquals(List.of(), bad.stream().distinct().toList());
     }
 
-    /** Every t="key" of the screen has a word in each of the nine shipped languages. */
+    /** Every t="key" of the screen has a word in each of the ten shipped languages. */
     @Test
     void everyWordIsTranslated() throws Exception {
         Path root = Path.of(getClass().getClassLoader().getResource("screens/theme.css").toURI()).getParent();

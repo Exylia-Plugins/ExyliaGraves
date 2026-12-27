@@ -1,0 +1,154 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Gå tilbake til en grav, den svevende teksten og respawn-hjelpen.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Ekstra"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: COMPASS
+    name: "<gradient:{primary}:{secondary_light}>Ekstra</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gå tilbake til en grav, teksten"
+      - " {letters}og hjelpen etter respawn."
+
+  teleport-enabled:
+    slot: 10
+    material: ENDER_PEARL
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleport</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Om /graves lar en spiller"
+      - " {letters}gå tilbake til en av sine."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %more_teleport_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_teleport_enabled_default%"
+      - ""
+      - "%more_teleport_enabled_click%"
+    actions:
+      - "exyliagraves:setting more teleport.enabled"
+
+  teleport-cost:
+    slot: 11
+    material: GOLD_INGOT
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Teleportpris</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva den teleporten koster."
+      - " {letters}{highlight}0 {letters}er gratis."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Kostnad{letters_black}: %more_teleport_cost%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_teleport_cost_default%"
+      - ""
+      - "%more_teleport_cost_click%"
+    actions:
+      - "exyliagraves:setting more teleport.cost"
+
+  teleport-currency:
+    slot: 12
+    material: SUNFLOWER
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Valuta</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva prisen betales i."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Valuta{letters_black}: %more_teleport_currency%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_teleport_currency_default%"
+      - ""
+      - "%more_teleport_currency_click%"
+    actions:
+      - "exyliagraves:setting more teleport.currency"
+
+  hologram-enabled:
+    slot: 14
+    material: NAME_TAG
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Hologram</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Om en grav har svevende"
+      - " {letters}tekst over seg."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %more_hologram_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_hologram_enabled_default%"
+      - ""
+      - "%more_hologram_enabled_click%"
+    actions:
+      - "exyliagraves:setting more hologram.enabled"
+
+  respawn-point-compass:
+    slot: 15
+    material: COMPASS
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Kompass</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Peker kompasset mot den nyeste"
+      - " {letters}graven etter respawn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %more_respawn_point_compass%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_respawn_point_compass_default%"
+      - ""
+      - "%more_respawn_point_compass_click%"
+    actions:
+      - "exyliagraves:setting more respawn.point-compass"
+
+  respawn-remind:
+    slot: 16
+    material: BELL
+    name: "{letters}Ekstra {letters_black}▸ <gradient:{primary}:{secondary_light}>Påminnelse</gradient>"
+    lore:
+      - "{letters_black}Ekstra innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Minner spilleren på hvor den"
+      - " {letters}nyeste graven er."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Status{letters_black}: %more_respawn_remind%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %more_respawn_remind_default%"
+      - ""
+      - "%more_respawn_remind_click%"
+    actions:
+      - "exyliagraves:setting more respawn.remind"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Innstillinger</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliagraves:settings_hub"
