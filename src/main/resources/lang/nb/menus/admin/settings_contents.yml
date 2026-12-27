@@ -2,7 +2,7 @@
 #
 # Hva som havner i en grav, og hva spilleren beholder.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Innhold"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Innhold"
 size: 27
 type: SIMPLE
 

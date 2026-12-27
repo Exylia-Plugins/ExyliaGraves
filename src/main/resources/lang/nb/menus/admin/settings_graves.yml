@@ -3,7 +3,7 @@
 # Hvor lenge en grav står, hvem som kan åpne den, og hvor mange
 # en spiller kan ha. Alt annet ligger i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Graver"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Graver"
 size: 27
 type: SIMPLE
 

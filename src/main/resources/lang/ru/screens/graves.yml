@@ -4,24 +4,20 @@ nav:
   graves: 'Могилы'
 top:
   graves: '{letters_black}Твои могилы {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'ЧТО ВНУТРИ'
-  access: '{letters}Доступ{letters_black}: %grave_protection%'
-  items: '{letters}Предметы{letters_black}: {info}%grave_items%'
-  experience: '{letters}Опыт{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Исчезнет через{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Смерть{letters_black}: {info}%grave_age%{letters_black} назад · %grave_server%'
+  access: 'Доступ'
+  items: 'Предметы'
+  experience: 'Опыт'
+  expires: 'Исчезнет через'
+  died: 'Смерть'
+  ago: '{info}%grave_age%{letters_black} назад'
   note: '{letters_black}Могила хранит твои предметы и опыт, пока не исчезнет. Подойди к ней и кликни по голове, чтобы забрать всё.'
   teleport: '⎵ Телепорт'
-  teleport_note: '{letters_black}Ты окажешься рядом с могилой'
   why_teleport: '{icon:locked} Телепорт к могилам недоступен'
   preview: 'Заглянуть внутрь'
-  preview_note: '{letters_black}ПКМ по метке делает то же самое'
   why_preview: '{icon:locked} Заглядывать в могилы нельзя'
 empty:
   line: 'Могил нет'
   hint: 'Твоего здесь ничего не лежит'
 hint:
-  keys: 'Клик — забрать · ПКМ — заглянуть · A/D — страницы'
+  keys: 'Клик выбирает · ПКМ заглядывает внутрь · A/D страницы'

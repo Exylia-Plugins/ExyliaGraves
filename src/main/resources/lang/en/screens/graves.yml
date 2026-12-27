@@ -4,21 +4,17 @@ nav:
   graves: 'Graves'
 top:
   graves: '{letters_black}Your graves {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'WHAT IT HOLDS'
-  access: '{letters}Access{letters_black}: %grave_protection%'
-  items: '{letters}Items{letters_black}: {info}%grave_items%'
-  experience: '{letters}Experience{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Expires in{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Died{letters_black}: {info}%grave_age%{letters_black} ago · %grave_server%'
+  access: 'Access'
+  items: 'Items'
+  experience: 'Experience'
+  expires: 'Expires in'
+  died: 'Died'
+  ago: '{info}%grave_age%{letters_black} ago'
   note: '{letters_black}A grave keeps your items and experience until it expires. Walk up to it and click the head to get everything back.'
   teleport: '⎵ Teleport'
-  teleport_note: '{letters_black}You land beside the grave'
   why_teleport: '{icon:locked} You cannot teleport to graves'
   preview: 'Look inside'
-  preview_note: '{letters_black}Right-click a tag does the same'
   why_preview: '{icon:locked} You cannot look inside graves'
 empty:
   line: 'No graves'

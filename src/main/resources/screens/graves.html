@@ -1,8 +1,7 @@
 <!--
   Your graves in the game-UI design of the suite (ExyliaLib docs/screens-design.md): a shell (rail and header) around one
-  composition, "the headstone row". Along the top your graves stand as tags, four a page; underneath, the open page of the
-  picked grave: the skull, where it lies, what it holds, who may take it, how long it has left, and the buttons to go there
-  or look inside. What a grave holds stays a chest window. It stands for the chest menu lang/<code>/menus/user/graves.yml
+  composition: your graves along the top, four a page; the picked one as a headstone with the time it has left cut into it
+  and what it holds beside it; and the band with where it lies, looking inside and going there. What a grave holds stays a chest window. It stands for the chest menu lang/<code>/menus/user/graves.yml
   and reads that menu's values and rows, so it needs no code of its own; the routes below say which menu it replaces.
 
   One file for every language: the words come from lang/<code>/screens/graves.yml (t="key"). The kit (c-*, t-*) is
@@ -41,55 +40,75 @@
 
       <column class="c-stage">
 
-        <!-- The tags: one grave each -->
+        <!-- Your graves, four a page -->
         <grid id="gv-tags" source="main" columns="4" rows="1" track="%grave_id%" class="gv-tags lib-wave">
-          <column id="gv-g-%grave_id%" class="c-card gv-tag" selected="${pick('pick_graves') == grave_id}"
-                  action="set pick_graves %grave_id%" action-right="exyliagraves:preview %grave_id%" require-right="can_preview">
-            <item row material="PLAYER_HEAD" class="gv-icon"/>
-            <b class="clip">%grave_world%</b>
-            <small class="t-label">%grave_x%, %grave_y%, %grave_z%</small>
-            <small t="tag.left">{warning}%grave_time_left%</small>
-          </column>
+          <row id="gv-g-%grave_id%" class="c-card gv-tag" selected="${pick('pick_graves') == grave_id}"
+               action="set pick_graves %grave_id%" action-right="exyliagraves:preview %grave_id%" require-right="can_preview">
+            <item material="SKELETON_SKULL" class="gv-icon"/>
+            <column class="gv-tag-text">
+              <b class="gv-tag-world">%grave_world%</b>
+              <small class="gv-tag-line">{warning}{icon:clock} %grave_time_left%</small>
+            </column>
+          </row>
           <empty><box/></empty>
         </grid>
 
-        <!-- The open page of the picked grave -->
+        <!-- The picked grave: its headstone, what it holds, and the way there on the band -->
         <detail source="main" key="grave_id" state="pick_graves" default="first">
-          <row class="gv-page">
-            <column class="gv-skull">
-              <column class="c-hero l">
-                <item3d row material="SKELETON_SKULL" spin="40" class="c-hero-item"/>
-                <box class="c-plinth" priority="low"/>
+          <column class="gv-open">
+            <row class="gv-scene">
+              <column class="gv-plot">
+                <item3d row material="SKELETON_SKULL" spin="40" class="gv-skull"/>
+                <column class="gv-stone">
+                  <small class="c-kicker" t="page.expires">Expires in</small>
+                  <b class="gv-left">{warning}%grave_time_left%</b>
+                </column>
+                <box class="gv-grass"/>
+                <box class="gv-soil"/>
               </column>
-              <b class="t-h2 clip">%grave_world%</b>
-              <small class="t-label">%grave_x%, %grave_y%, %grave_z%</small>
-            </column>
 
-            <column class="gv-facts">
-              <small class="c-kicker" t="page.kicker">WHAT IT HOLDS</small>
-              <small class="c-stat" t="page.access">{letters}Access{letters_black}: %grave_protection%</small>
-              <small class="c-stat" t="page.items">{letters}Items{letters_black}: {info}%grave_items%</small>
-              <small class="c-stat" t="page.experience">{letters}Experience{letters_black}: {success}%grave_experience%</small>
-              <small class="c-stat" t="page.expires">{warning}{icon:clock} {letters}Expires in{letters_black}: {warning}%grave_time_left%</small>
-              <small class="c-stat" t="page.died">{letters}Died{letters_black}: {info}%grave_age%{letters_black} ago · %grave_server%</small>
-              <box class="spacer"/>
-              <p class="gv-note" t="page.note">{letters_black}A grave keeps your items and experience until it expires. Walk up to it and click the head to get everything back.</p>
-            </column>
+              <column class="gv-holds">
+                <row class="gv-pair">
+                  <row class="gv-fact"><item material="chest" class="gv-fact-icon"/><column class="gv-fact-text"><small class="c-kicker" t="page.items">Items</small><b class="gv-fig">{info}%grave_items%</b></column></row>
+                  <row class="gv-fact"><item material="experience_bottle" class="gv-fact-icon"/><column class="gv-fact-text"><small class="c-kicker" t="page.experience">Experience</small><b class="gv-fig">{success}%grave_experience%</b></column></row>
+                </row>
+                <row class="gv-pair">
+                  <row class="gv-fact"><item material="iron_bars" class="gv-fact-icon"/><column class="gv-fact-text"><small class="c-kicker" t="page.access">Access</small><small class="gv-say">%grave_protection%</small></column></row>
+                  <row class="gv-fact"><item material="clock" class="gv-fact-icon"/><column class="gv-fact-text"><small class="c-kicker" t="page.died">Died</small><small class="gv-say" t="page.ago">{info}%grave_age%{letters_black} ago</small></column></row>
+                </row>
+                <small class="gv-note" t="page.note">{letters_black}A grave keeps your items and experience until it expires. Walk up to it and click the head to get everything back.</small>
+              </column>
+            </row>
 
-            <column class="gv-acts">
-              <button id="gv-act" class="c-act main success" key="space" action="exyliagraves:teleport %grave_id%"
-                      disabled="${!can_teleport}" t="page.teleport">⎵ Teleport</button>
-              <small if="!can_teleport" class="c-why" t="page.why_teleport">{icon:locked} You cannot teleport to graves</small>
-              <small else class="c-why" t="page.teleport_note">{letters_black}You land beside the grave</small>
-              <button id="gv-look" class="c-act ghost" action="exyliagraves:preview %grave_id%" disabled="${!can_preview}" t="page.preview">Look inside</button>
-              <small if="!can_preview" class="c-why" t="page.why_preview">{icon:locked} You cannot look inside graves</small>
-              <small else class="c-why" t="page.preview_note">{letters_black}Right-click a tag does the same</small>
+            <row class="gv-band">
+              <item material="compass" class="gv-band-icon"/>
+              <column class="gv-place">
+                <b class="gv-world">%grave_world%</b>
+                <small class="gv-where">{info}%grave_x%, %grave_y%, %grave_z% {letters_black}· %grave_server%</small>
+              </column>
+              <column class="c-act-wrap gv-look">
+                <button id="gv-look" class="c-act primary" action="exyliagraves:preview %grave_id%" disabled="${!can_preview}" t="page.preview">Look inside</button>
+                <small if="!can_preview" class="c-why" t="page.why_preview">{icon:locked} You cannot look inside graves</small>
+              </column>
+              <column class="c-act-wrap gv-do">
+                <button id="gv-act" class="c-act main success" key="space" action="exyliagraves:teleport %grave_id%"
+                        disabled="${!can_teleport}" t="page.teleport">⎵ Teleport</button>
+                <small if="!can_teleport" class="c-why" t="page.why_teleport">{icon:locked} You cannot teleport to graves</small>
+              </column>
+            </row>
+          </column>
+          <empty>
+            <column class="gv-none">
+              <item3d material="SKELETON_SKULL" spin="40" class="gv-skull"/>
+              <box class="gv-grass"/>
+              <box class="gv-soil"/>
+              <b class="gv-none-line" t="empty.line">No graves</b>
+              <small t="empty.hint">Nothing of yours is lying around</small>
             </column>
-          </row>
-          <empty><c-empty icon="SKELETON_SKULL" line="empty.line" hint="empty.hint"/></empty>
+          </empty>
         </detail>
 
-        <row class="gv-foot"><box class="spacer"/><pager for="main" keys="a d"/><box class="spacer"/><c-hint label="hint.keys"/></row>
+        <row if="graves != '0'" class="gv-foot"><c-hint label="hint.keys"/><box class="spacer"/><pager for="main" keys="a d"/></row>
       </column>
     </column>
   </row>

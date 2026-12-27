@@ -4,21 +4,17 @@ nav:
   graves: 'Tumbas'
 top:
   graves: '{letters_black}Tus tumbas {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'LO QUE GUARDA'
-  access: '{letters}Acceso{letters_black}: %grave_protection%'
-  items: '{letters}Objetos{letters_black}: {info}%grave_items%'
-  experience: '{letters}Experiencia{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Caduca en{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Moriste hace{letters_black}: {info}%grave_age% · %grave_server%'
+  access: 'Acceso'
+  items: 'Objetos'
+  experience: 'Experiencia'
+  expires: 'Caduca en'
+  died: 'Moriste hace'
+  ago: '{info}%grave_age%'
   note: '{letters_black}Una tumba guarda tus objetos y tu experiencia hasta que caduca. Acércate y haz clic en la cabeza para recuperarlo todo.'
   teleport: '⎵ Teletransportar'
-  teleport_note: '{letters_black}Apareces junto a la tumba'
   why_teleport: '{icon:locked} No puedes teletransportarte a tumbas'
   preview: 'Mirar dentro'
-  preview_note: '{letters_black}Clic derecho en una ficha hace lo mismo'
   why_preview: '{icon:locked} No puedes mirar dentro de tumbas'
 empty:
   line: 'Sin tumbas'

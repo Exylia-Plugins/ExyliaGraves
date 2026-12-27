@@ -4,21 +4,17 @@ nav:
   graves: 'Tombe'
 top:
   graves: '{letters_black}Le tue tombe {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'COSA CONTIENE'
-  access: '{letters}Accesso{letters_black}: %grave_protection%'
-  items: '{letters}Oggetti{letters_black}: {info}%grave_items%'
-  experience: '{letters}Esperienza{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Scade tra{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Morto{letters_black}: {info}%grave_age%{letters_black} fa · %grave_server%'
+  access: 'Accesso'
+  items: 'Oggetti'
+  experience: 'Esperienza'
+  expires: 'Scade tra'
+  died: 'Morto'
+  ago: '{info}%grave_age%{letters_black} fa'
   note: '{letters_black}Una tomba conserva oggetti ed esperienza finché non scade. Avvicinati e clicca la testa per riprendere tutto.'
   teleport: '⎵ Teletrasporto'
-  teleport_note: '{letters_black}Arrivi accanto alla tomba'
   why_teleport: '{icon:locked} Non puoi teletrasportarti alle tombe'
   preview: 'Guarda dentro'
-  preview_note: '{letters_black}Il clic destro su un''etichetta fa lo stesso'
   why_preview: '{icon:locked} Non puoi guardare dentro le tombe'
 empty:
   line: 'Nessuna tomba'

@@ -5,7 +5,7 @@
 #
 # Chaque joueur : %player_name% %player_id%
 
-menu-version: 1
+menu-version: 2
 
 title: "{primary}&lTOMBES {letters_black}» {highlight}Joueurs {muted}%current_page%/%total_pages%"
 size: 54
@@ -66,6 +66,9 @@ pagination:
         - "  {letters_black}· {letters}Page{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "previous_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
     next:
       slot: 50
       sound: "minecraft:item.book.page_turn|1.0|1.0"
@@ -75,6 +78,9 @@ pagination:
         - "  {letters_black}· {letters}Page{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "next_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
 
 items:
   info:

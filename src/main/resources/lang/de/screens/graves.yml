@@ -4,21 +4,17 @@ nav:
   graves: 'Gräber'
 top:
   graves: '{letters_black}Deine Gräber {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'WAS ES ENTHÄLT'
-  access: '{letters}Zugriff{letters_black}: %grave_protection%'
-  items: '{letters}Items{letters_black}: {info}%grave_items%'
-  experience: '{letters}Erfahrung{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Läuft ab in{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Gestorben{letters_black}: {info}%grave_age%{letters_black} her · %grave_server%'
+  access: 'Zugriff'
+  items: 'Items'
+  experience: 'Erfahrung'
+  expires: 'Läuft ab in'
+  died: 'Gestorben'
+  ago: '{info}%grave_age%{letters_black} her'
   note: '{letters_black}Ein Grab bewahrt deine Items und Erfahrung, bis es abläuft. Geh hin und klicke den Kopf, um alles zurückzubekommen.'
   teleport: '⎵ Teleportieren'
-  teleport_note: '{letters_black}Du landest neben dem Grab'
   why_teleport: '{icon:locked} Du darfst dich nicht zu Gräbern teleportieren'
   preview: 'Hineinschauen'
-  preview_note: '{letters_black}Rechtsklick auf ein Schild tut dasselbe'
   why_preview: '{icon:locked} Du darfst nicht in Gräber schauen'
 empty:
   line: 'Keine Gräber'

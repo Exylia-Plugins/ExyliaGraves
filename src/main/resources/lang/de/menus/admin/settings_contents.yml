@@ -2,7 +2,7 @@
 #
 # Was in ein Grab kommt und was beim Spieler bleibt.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Inhalte"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Inhalte"
 size: 27
 type: SIMPLE
 

@@ -2,21 +2,65 @@
    base theme; this file only adds what is specific to the plugin, every class under the prefix gv-. Put your own rules
    in custom.css next to it. Finding a grave is browsing, so it takes the info tone; the time left is the warning tone. */
 
+small, b, text, button { flex-direction: row; align-items: center; gap: 3px; }
+small { font-size: 8px; }
+button { text-align: center; }
+empty { gap: 0; padding: 0; }
 .spacer { flex-grow: 1; }
-small, b, text, p { flex-direction: row; align-items: center; gap: 3px; }
+
+/* The kit's small print, at a size that reads */
+.c-kicker { font-size: 7px; color: var(--secondary); }
+.c-rail-label, .c-hint small, .t-label { font-size: 7px; }
+.c-tab small { font-size: 8px; }
+.c-why { font-size: 7px; color: var(--error-light); }
+.c-hint { height: 9px; align-items: center; }
+.c-side { width: 40px; }
+.c-body { padding: 0 8px 0 4px; }
+.c-stage { padding: 4px 0 0 0; gap: 4px; }
+.c-card[selected] { background: var(--primary)66; outline: 1px var(--secondary-light); transform: none; }
 
 .gv-face { width: 9px; height: 9px; }
 .gv-foot { flex-direction: row; align-items: center; height: 10px; }
 
-/* The tags */
-.gv-tags { width: 428px; gap: 8px; }
-.gv-tag { width: 101px; height: 70px; gap: 2px; padding: 4px; justify-content: center; }
-.gv-icon { width: 20px; height: 20px; }
+/* Your graves */
+.gv-tags { width: 428px; height: 30px; gap: 4px; }
+.c-card.gv-tag { flex-direction: row; align-items: center; width: 104px; height: 30px; gap: 5px; padding: 0 5px; }
+.gv-icon { width: 16px; height: 16px; }
+.gv-tag-text { gap: 2px; }
+.gv-tag-world { font-size: 8px; font-weight: normal; width: 74px; white-space: nowrap; }
+.gv-tag-line { width: 74px; white-space: nowrap; }
 
-/* The open page */
-.gv-page { flex-direction: row; gap: 8px; height: 130px; padding: 8px; background: var(--s1); }
-.gv-skull { width: 100px; gap: 3px; align-items: center; justify-content: center; }
-.gv-facts { flex-grow: 1; gap: 3px; }
-.gv-note { font-size: 6px; max-width: 170px; }
-.gv-acts { width: 120px; gap: 2px; justify-content: center; }
-.gv-acts .c-act { height: 18px; }
+/* The picked grave: the plot at the left, what it holds at the right */
+.gv-open { gap: 4px; height: 184px; }
+.gv-scene { flex-direction: row; gap: 8px; height: 138px; align-items: stretch; }
+.gv-plot { width: 156px; gap: 0; align-items: center; justify-content: flex-end; background: var(--info)14; }
+.gv-skull { width: 70px; height: 70px; }
+.gv-stone { width: 116px; height: 46px; gap: 3px; align-items: center; justify-content: center; background: var(--s3); outline: 1px var(--letters-black)60; }
+.gv-left { font-size: 15px; width: 108px; white-space: nowrap; text-align: center; justify-content: center; }
+.gv-grass { width: 156px; height: 4px; background: var(--success)90; }
+.gv-soil { width: 156px; height: 9px; background: var(--warning)26; }
+.gv-holds { width: 264px; gap: 4px; }
+.gv-pair { flex-direction: row; gap: 4px; }
+.gv-fact { flex-direction: row; align-items: center; width: 130px; height: 48px; gap: 7px; padding: 0 7px; background: var(--s1); }
+.gv-fact-icon { width: 24px; height: 24px; }
+.gv-fact-text { gap: 3px; }
+.gv-fig { font-size: 15px; width: 84px; white-space: nowrap; }
+.gv-say { width: 84px; max-width: 84px; white-space: normal; }
+.gv-note { max-width: 264px; white-space: normal; }
+
+/* The band: where it lies, looking inside, and going there */
+.gv-band { flex-direction: row; align-items: center; gap: 8px; width: 428px; height: 42px; padding: 0 8px; background: var(--s1); outline: 1px var(--primary)70; }
+.gv-band-icon { width: 24px; height: 24px; }
+.gv-place { width: 124px; gap: 3px; }
+.gv-world { font-size: 11px; width: 124px; white-space: nowrap; }
+.gv-where { width: 124px; white-space: nowrap; }
+.gv-look { width: 106px; }
+.gv-look .c-act { height: 20px; font-size: 8px; }
+.gv-do { width: 134px; }
+.gv-do .c-act { height: 24px; font-size: 10px; font-weight: bold; }
+.gv-look .c-why { max-width: 106px; white-space: normal; }
+.gv-do .c-why { max-width: 134px; white-space: normal; }
+
+/* Nothing here */
+.gv-none { width: 428px; height: 184px; gap: 0; align-items: center; justify-content: center; }
+.gv-none-line { font-size: 13px; margin: 10px 0 4px 0; }

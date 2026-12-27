@@ -4,24 +4,20 @@ nav:
   graves: 'Tombes'
 top:
   graves: '{letters_black}Tes tombes {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
 page:
-  kicker: 'CE QU''ELLE CONTIENT'
-  access: '{letters}Accès{letters_black}: %grave_protection%'
-  items: '{letters}Objets{letters_black}: {info}%grave_items%'
-  experience: '{letters}Expérience{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Expire dans{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Mort{letters_black}: {info}%grave_age%{letters_black} il y a · %grave_server%'
+  access: 'Accès'
+  items: 'Objets'
+  experience: 'Expérience'
+  expires: 'Expire dans'
+  died: 'Mort'
+  ago: '{info}%grave_age%{letters_black} il y a'
   note: '{letters_black}Une tombe garde tes objets et ton expérience jusqu''à son expiration. Approche-toi et clique sur la tête pour tout récupérer.'
   teleport: '⎵ Téléporter'
-  teleport_note: '{letters_black}Tu atterris près de la tombe'
   why_teleport: '{icon:locked} Tu ne peux pas te téléporter aux tombes'
   preview: 'Regarder dedans'
-  preview_note: '{letters_black}Clic droit sur une étiquette fait pareil'
   why_preview: '{icon:locked} Tu ne peux pas regarder dans les tombes'
 empty:
   line: 'Aucune tombe'
   hint: 'Rien à toi ne traîne par ici'
 hint:
-  keys: 'Clic récupère · Clic droit regarde dedans · A/D page'
+  keys: 'Clic choisit · Clic droit regarde dedans · A/D page'

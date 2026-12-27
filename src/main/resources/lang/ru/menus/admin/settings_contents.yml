@@ -2,7 +2,7 @@
 #
 # What goes into a grave and what stays with the player.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Содержимое"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Содержимое"
 size: 27
 type: SIMPLE
 

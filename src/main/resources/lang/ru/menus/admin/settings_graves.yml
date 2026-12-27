@@ -3,7 +3,7 @@
 # How long a grave stands, who may open it and how many
 # a player may have. Everything else is in config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Могилы"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Могилы"
 size: 27
 type: SIMPLE
 

@@ -1,27 +1,23 @@
 # Palabras de la pantalla de tumbas (screens/graves.html), una por t="key" allí. Los tokens de color como {info} funcionan aquí;
 # mantén los %placeholders%. Los cambios se ven en las pantallas abiertas en pocos segundos.
 nav:
-  graves: 'Tumbas'
+  graves: 'Túmulos'
 top:
-  graves: '{letters_black}Tus tumbas {info}%graves%'
-tag:
-  left: '{warning}%grave_time_left%'
+  graves: '{letters_black}Seus túmulos {info}%graves%'
 page:
-  kicker: 'LO QUE GUARDA'
-  access: '{letters}Acceso{letters_black}: %grave_protection%'
-  items: '{letters}Objetos{letters_black}: {info}%grave_items%'
-  experience: '{letters}Experiencia{letters_black}: {success}%grave_experience%'
-  expires: '{warning}{icon:clock} {letters}Caduca en{letters_black}: {warning}%grave_time_left%'
-  died: '{letters}Moriste{letters_black}: {info}%grave_age%{letters_black} atrás · %grave_server%'
-  note: '{letters_black}Una tumba guarda tus objetos y tu experiencia hasta que caduca. Acércate y haz clic en la cabeza para recuperarlo todo.'
-  teleport: '⎵ Teletransportar'
-  teleport_note: '{letters_black}Apareces junto a la tumba'
-  why_teleport: '{icon:locked} No puedes teletransportarte a las tumbas'
-  preview: 'Mirar dentro'
-  preview_note: '{letters_black}Clic derecho en una etiqueta hace lo mismo'
-  why_preview: '{icon:locked} No puedes mirar dentro de las tumbas'
+  access: 'Acesso'
+  items: 'Itens'
+  experience: 'Experiência'
+  expires: 'Expira em'
+  died: 'Morreu'
+  ago: '{info}%grave_age%{letters_black} atrás'
+  note: '{letters_black}Um túmulo guarda seus itens e sua experiência até expirar. Vá até ele e clique na cabeça para recuperar tudo.'
+  teleport: '⎵ Teleportar'
+  why_teleport: '{icon:locked} Você não pode se teleportar a túmulos'
+  preview: 'Olhar dentro'
+  why_preview: '{icon:locked} Você não pode olhar dentro de túmulos'
 empty:
-  line: 'Sin tumbas'
-  hint: 'No tienes nada por el suelo'
+  line: 'Nenhum túmulo'
+  hint: 'Nada seu está caído por aí'
 hint:
-  keys: 'Clic recoge · Clic derecho mira dentro · A/D página'
+  keys: 'Clique escolhe · Clique direito olha dentro · A/D página'

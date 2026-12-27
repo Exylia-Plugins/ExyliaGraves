@@ -2,7 +2,7 @@
 #
 # Zu einem Grab zurückkehren, der schwebende Text und die Respawn-Hilfe.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Extras"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Extras"
 size: 27
 type: SIMPLE
 
